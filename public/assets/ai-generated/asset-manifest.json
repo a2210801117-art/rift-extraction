@@ -1,0 +1,643 @@
+{
+  "schema_version": 1,
+  "art_direction_brief": "art-direction-brief.md",
+  "assets": [
+    {
+      "id": "garen-cyberpunk-portrait-v1",
+      "role": "Garen hero-select concept portrait",
+      "path": "heroes/garen-cyberpunk-portrait-v1.png",
+      "status": "style-reference",
+      "technical": {
+        "dimensions": "1024x1536",
+        "alpha": false,
+        "anchor": "full-body portrait",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": [
+        "broad-shouldered heavy-armor silhouette",
+        "blue cape and greatsword",
+        "silver/gold palette",
+        "restrained cyan circuits and magenta holo",
+        "2070 cyberpunk city backdrop"
+      ],
+      "source": {
+        "kind": "AI-generated",
+        "url_or_tool": "OpenAI image generation",
+        "creator": "generated for this project",
+        "created_at": "2026-12-10",
+        "license": "Check current image-generation service terms before redistribution",
+        "attribution": "No third-party stock image used in this output",
+        "prompt_or_source_record": "Edited from public/assets/hero-lobby/garen.png; original hero identity preserved, cyberpunk materials/setting added."
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "single-hero style pilot; not a roster sign-off"
+      }
+    },
+    {
+      "id": "garen-cyberpunk-walk-4x2-v2",
+      "role": "Garen 2.5D walk-cycle Sprite atlas",
+      "path": "heroes/garen-cyberpunk-walk-4x2-1792-v2.png",
+      "status": "isolated-prototype-integrated",
+      "technical": {
+        "dimensions": "1792x896",
+        "alpha": true,
+        "anchor": "bottom-center at per-cell paw/foot baseline",
+        "frames": 8,
+        "grid": "4x2; 448x448 per cell",
+        "filtering": "linear with mipmaps; alphaTest 0.11"
+      },
+      "visual_locks": [
+        "same Garen silhouette across frames",
+        "navy/gold/steel cyber armor",
+        "transparent background",
+        "stable feet",
+        "alternating leg steps"
+      ],
+      "source": {
+        "kind": "AI-generated and deterministically normalized",
+        "url_or_tool": "OpenAI image generation; scripts/normalize-sprite-atlas.ps1",
+        "creator": "generated for this project",
+        "created_at": "2026-12-10",
+        "license": "Check current image-generation service terms before redistribution",
+        "attribution": "No third-party stock image used in this output",
+        "prompt_or_source_record": "AI 4x2 atlas; resampled to integer 448px cells from 1774x887 to avoid fractional UV cell boundaries."
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "one-hero sprite pilot; attack/cast/hit/death frames remain outstanding"
+      }
+    },
+    {
+      "id": "shadowhound-run-4x2-v1",
+      "role": "neutral cyberpunk jungle monster run-cycle Sprite atlas",
+      "path": "wildlife/shadowhound-run-4x2-1792-v1.png",
+      "status": "isolated-map-prototype-integrated",
+      "technical": {
+        "dimensions": "1792x896",
+        "alpha": true,
+        "anchor": "bottom-center at paw baseline",
+        "frames": 8,
+        "grid": "4x2; 448x448 per cell",
+        "filtering": "linear; alphaTest 0.10"
+      },
+      "visual_locks": [
+        "quadruped wolf anatomy",
+        "charcoal fur and dark metal plates",
+        "restrained cyan/violet energy",
+        "stable paw baseline",
+        "single consistent camera and scale"
+      ],
+      "source": {
+        "kind": "AI-generated and deterministically normalized",
+        "url_or_tool": "OpenAI image generation; scripts/normalize-sprite-atlas.ps1",
+        "creator": "generated for this project",
+        "created_at": "2026-12-10",
+        "license": "Check current image-generation service terms before redistribution",
+        "attribution": "No third-party stock image used in this output",
+        "prompt_or_source_record": "4x2 transparent shadowhound run atlas; normalized from 1774x887. Previewed in public/proto2d.html; no mesh/GLB generated."
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "neutral-monster visual pilot; not a rigged 3D model"
+      }
+    },
+    {
+      "id": "cyber-minion-v2",
+      "role": "cybernetic minion concept Sprite",
+      "path": "concepts/red-cyber-minion-concept-v2.png",
+      "status": "isolated-preview-static-only",
+      "technical": {
+        "dimensions": "875x1797",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": [
+        "readable small-mech silhouette",
+        "red hostile armor",
+        "blue friendly runtime recolor"
+      ],
+      "source": {
+        "kind": "AI-generated",
+        "url_or_tool": "OpenAI image generation",
+        "creator": "generated for this project",
+        "created_at": "2026-12-10",
+        "license": "Check current image-generation service terms before redistribution",
+        "attribution": "No third-party stock image used in this output",
+        "prompt_or_source_record": "Static minion concept, blue side is shader recolor; not connected to minion AI or attack states."
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "preview-only; no animation or gameplay integration"
+      }
+    },
+    {
+      "id": "cyber-loot-chest-v1",
+      "role": "loot chest concept Sprite",
+      "path": "concepts/cyber-loot-chest-concept-v1.png",
+      "status": "isolated-preview-static-only",
+      "technical": {
+        "dimensions": "1536x1024",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": [
+        "compact cyber supply chest",
+        "readable gold reward core",
+        "small-scale silhouette"
+      ],
+      "source": {
+        "kind": "AI-generated",
+        "url_or_tool": "OpenAI image generation",
+        "creator": "generated for this project",
+        "created_at": "2026-12-10",
+        "license": "Check current image-generation service terms before redistribution",
+        "attribution": "No third-party stock image used in this output",
+        "prompt_or_source_record": "Concept art only; no open/close animation, interaction or drop logic."
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "preview-only"
+      }
+    },
+    {
+      "id": "iso-ground-base-v1",
+      "role": "repeating cyberpunk pavement material",
+      "path": "tiles/iso-ground-base-1254.png",
+      "status": "formal-threejs-game-integrated",
+      "technical": {
+        "dimensions": "1254x1254",
+        "alpha": false,
+        "anchor": "tile edges",
+        "frames": 1,
+        "filtering": "linear mipmap; RepeatWrapping"
+      },
+      "visual_locks": [
+        "dark wet cyberpunk alloy paving",
+        "no baked cast shadow",
+        "no directional scene lighting"
+      ],
+      "source": {
+        "kind": "AI-generated",
+        "url_or_tool": "OpenAI image generation; public/src/world.js",
+        "creator": "generated for this project",
+        "created_at": "2026-12-10",
+        "license": "Check current image-generation service terms before redistribution",
+        "attribution": "No third-party stock image used in this output",
+        "prompt_or_source_record": "Formal 8x8 repeated material overlay on dry ground/bush/lane cells; runtime evidence: D:\\WorkBuddyReview\\skill-actions-20261210\\ground-overlay-review-final\\ground-ai-overlay-runtime.png."
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "formal Three.js ground material pilot; route geometry remains outstanding"
+      }
+    },
+    {
+      "id": "sideview-cybercity-backdrop-v1",
+      "role": "2.5D side-view cyberpunk city panorama",
+      "path": "tiles/sideview-cybercity-backdrop-v1.png",
+      "status": "formal-threejs-sideview-integrated-pilot",
+      "technical": {
+        "dimensions": "1983x793",
+        "alpha": false,
+        "anchor": "full-screen background",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": [
+        "2070 cyberpunk megacity skyline",
+        "cyan and magenta industrial lights",
+        "clear horizontal side-scrolling horizon",
+        "no characters or UI"
+      ],
+      "source": {
+        "kind": "AI-generated",
+        "url_or_tool": "OpenAI image generation; public/src/raid.js",
+        "creator": "generated for this project",
+        "created_at": "2026-12-11",
+        "license": "Check current image-generation service terms before redistribution",
+        "attribution": "No third-party stock image used in this output",
+        "prompt_or_source_record": "Full-scene background for the side-view orthographic gameplay presentation; existing Three.js map remains the playable foreground."
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "integration pilot; runtime visual review pending"
+      }
+    },
+    {
+      "id": "annie-r-summon-v1",
+      "role": "Annie R summoning ground-effect flipbook",
+      "path": "vfx/annie-r-summon-4x4.png",
+      "status": "formal-threejs-game-integrated",
+      "technical": {
+        "dimensions": "1278x1230",
+        "alpha": true,
+        "anchor": "ground-plane center",
+        "frames": 16,
+        "grid": "4x4",
+        "filtering": "linear with alpha-test/blending"
+      },
+      "visual_locks": [
+        "fire summoning seal",
+        "distinct from laser and rocket effects",
+        "existing cast/damage/summon timing preserved"
+      ],
+      "source": {
+        "kind": "AI-generated",
+        "url_or_tool": "OpenAI image generation; public/src/fx.js and public/src/skills.js",
+        "creator": "generated for this project",
+        "created_at": "2026-12-10",
+        "license": "Check current image-generation service terms before redistribution",
+        "attribution": "No third-party stock image used",
+        "prompt_or_source_record": "Runtime browser evidence recorded in ART_REVIEW_LOG.md."
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "one skill pilot"
+      }
+    },
+    {
+      "id": "lux-e-prism-v1",
+      "role": "Lux E detonation flipbook",
+      "path": "vfx/lux-e-prism-4x4.png",
+      "status": "formal-threejs-game-integrated",
+      "technical": {
+        "dimensions": "1254x1254",
+        "alpha": true,
+        "anchor": "ground-plane center",
+        "frames": 16,
+        "grid": "4x4",
+        "filtering": "linear with alpha-test/additive blending"
+      },
+      "visual_locks": [
+        "ivory/gold glyph",
+        "small cyan-magenta prism rays",
+        "existing slow/damage timing preserved"
+      ],
+      "source": {
+        "kind": "AI-generated",
+        "url_or_tool": "OpenAI image generation; public/src/fx.js and public/src/skills.js",
+        "creator": "generated for this project",
+        "created_at": "2026-12-10",
+        "license": "Check current image-generation service terms before redistribution",
+        "attribution": "No third-party stock image used",
+        "prompt_or_source_record": "Runtime browser evidence recorded in ART_REVIEW_LOG.md."
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "one skill pilot"
+      }
+    },
+    {
+      "id": "lux-r-beam-v1",
+      "role": "Lux R refracted beam flipbook",
+      "path": "vfx/lux-r-beam-4x4.png",
+      "status": "formal-threejs-game-integrated",
+      "technical": {
+        "dimensions": "1254x1254",
+        "alpha": true,
+        "anchor": "cast endpoints",
+        "frames": 16,
+        "grid": "4x4",
+        "filtering": "linear with beam strip mapping"
+      },
+      "visual_locks": [
+        "ivory laser core",
+        "gold and restrained cyan/magenta edge-light",
+        "existing beam collision and damage preserved"
+      ],
+      "source": {
+        "kind": "AI-generated",
+        "url_or_tool": "OpenAI image generation; public/src/fx.js and public/src/skills.js",
+        "creator": "generated for this project",
+        "created_at": "2026-12-10",
+        "license": "Check current image-generation service terms before redistribution",
+        "attribution": "No third-party stock image used",
+        "prompt_or_source_record": "Runtime browser evidence recorded in ART_REVIEW_LOG.md."
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "one skill pilot"
+      }
+    },
+    {
+      "id": "jinx-r-impact-v1",
+      "role": "Jinx R rocket impact flipbook",
+      "path": "vfx/jinx-r-rocket-impact-4x4.png",
+      "status": "formal-threejs-game-integrated",
+      "technical": {
+        "dimensions": "1254x1254",
+        "alpha": true,
+        "anchor": "impact center",
+        "frames": 16,
+        "grid": "4x4",
+        "filtering": "linear with alpha-test/additive blending"
+      },
+      "visual_locks": [
+        "magenta/cyan crystalline blast",
+        "target silhouette remains readable",
+        "rocket travel and existing damage preserved"
+      ],
+      "source": {
+        "kind": "AI-generated",
+        "url_or_tool": "OpenAI image generation; public/src/fx.js and public/src/skills.js",
+        "creator": "generated for this project",
+        "created_at": "2026-12-10",
+        "license": "Check current image-generation service terms before redistribution",
+        "attribution": "No third-party stock image used",
+        "prompt_or_source_record": "Runtime browser evidence recorded in ART_REVIEW_LOG.md."
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "one skill pilot"
+      }
+    },
+    {
+      "id": "ahri-q-spirit-orb-impact-v1",
+      "role": "Ahri Q first-contact spirit-orb impact flipbook",
+      "path": "vfx/ahri-q-spirit-orb-impact-4x4.png",
+      "status": "formal-threejs-game-integrated",
+      "technical": {
+        "dimensions": "1254x1254",
+        "alpha": true,
+        "anchor": "first enemy contact point on ground",
+        "frames": 16,
+        "grid": "4x4",
+        "filtering": "linear with alpha-test/additive blending"
+      },
+      "visual_locks": [
+        "teal jade orb with violet-pink core",
+        "crescent energy ribbons and compact ground ring",
+        "first contact only to avoid repeated impact clutter",
+        "existing outbound/return projectile behavior and damage preserved"
+      ],
+      "source": {
+        "kind": "AI-generated",
+        "url_or_tool": "OpenAI image generation; public/src/fx.js and public/src/skills.js",
+        "creator": "generated for this project",
+        "created_at": "2026-12-10",
+        "license": "Check current image-generation service terms before redistribution",
+        "attribution": "No third-party stock image used",
+        "prompt_or_source_record": "4x4 transparent flipbook: a jade spirit orb contacts the ground, creates a compact crescent-ribbon shock ring, then fades; saved prompt is in the current Codex task history."
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "desktop gameplay VFX pilot; mobile and full-frame sequence review outstanding"
+      }
+    },
+    {
+      "id": "teemo-r-poison-mushroom-impact-v1",
+      "role": "Teemo R poison mushroom landing flipbook",
+      "path": "vfx/teemo-r-poison-mushroom-impact-4x4.png",
+      "status": "formal-threejs-game-integrated",
+      "technical": {
+        "dimensions": "1254x1254",
+        "alpha": true,
+        "anchor": "lob impact center on ground",
+        "frames": 16,
+        "grid": "4x4",
+        "filtering": "linear with alpha-test/additive blending"
+      },
+      "visual_locks": [
+        "cybernetic red-capped mushroom",
+        "lime bioluminescent spores with violet smoke",
+        "compact ground ring and clean alpha",
+        "existing four-mushroom spread and combat rules preserved"
+      ],
+      "source": {
+        "kind": "AI-generated",
+        "url_or_tool": "OpenAI image generation; public/src/fx.js and public/src/skills.js",
+        "creator": "generated for this project",
+        "created_at": "2026-12-10",
+        "license": "Check current image-generation service terms before redistribution",
+        "attribution": "No third-party stock image used",
+        "prompt_or_source_record": "4x4 transparent flipbook: poison mushroom impact, lime spores, violet smoke and ground ring, then fade; saved prompt is in the current Codex task history."
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "sequence_reviewed": true,
+        "mobile_simulated_view_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "desktop and simulated landscape mobile gameplay review; physical-device review outstanding"
+      }
+    },
+    {
+      "id": "garen-r-solar-execution-v1",
+      "role": "Garen R solar execution impact flipbook",
+      "path": "vfx/garen-r-solar-execution-4x4.png",
+      "status": "formal-threejs-game-integrated",
+      "technical": {
+        "dimensions": "1254x1254",
+        "alpha": true,
+        "anchor": "enemy impact point on ground",
+        "frames": 16,
+        "grid": "4x4",
+        "filtering": "linear with alpha-test/additive blending"
+      },
+      "visual_locks": [
+        "gold-white descending execution beam",
+        "cyan-gold solar circuitry glyph",
+        "controlled shock bloom with target silhouette readable",
+        "existing true damage and execute threshold preserved"
+      ],
+      "source": {
+        "kind": "AI-generated",
+        "url_or_tool": "OpenAI image generation; public/src/fx.js and public/src/skills.js",
+        "creator": "generated for this project",
+        "created_at": "2026-12-10",
+        "license": "Check current image-generation service terms before redistribution",
+        "attribution": "No third-party stock image used",
+        "prompt_or_source_record": "4x4 transparent flipbook for a heavy champion's solar execution: descending beam, gold/cyan glyph, flash and fade; saved prompt is in the current Codex task history."
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "desktop Three.js impact-frame pilot; mobile and full-frame sequence review outstanding"
+      }
+    },
+    {
+      "id": "leona-r-solar-flare-v1",
+      "role": "Leona R solar flare flipbook",
+      "path": "vfx/leona-r-solar-flare-4x4.png",
+      "status": "formal-threejs-game-integrated",
+      "technical": {
+        "dimensions": "1261x1247",
+        "alpha": true,
+        "anchor": "ground-plane center of telegraphed AoE",
+        "frames": 16,
+        "grid": "4x4",
+        "filtering": "linear, alpha-test 0.42 and additive blending to suppress generated low-alpha white fringe"
+      },
+      "visual_locks": [
+        "warm white-gold sun disk and amber corona",
+        "thin cyan glints distinct from Garen's execution beam",
+        "charge blooms into burst, then fragments and fades",
+        "existing 0.7 second warning, AoE and stun preserved"
+      ],
+      "source": {
+        "kind": "AI-generated",
+        "url_or_tool": "OpenAI image generation; public/src/fx.js and public/src/skills.js",
+        "creator": "generated for this project",
+        "created_at": "2026-12-10",
+        "license": "Check current image-generation service terms before redistribution",
+        "attribution": "No third-party stock image used",
+        "prompt_or_source_record": "4x4 transparent solar flare for shield-bearing sun knight, circular ground seal charges, blooms and fades, no vertical execution beam; saved prompt is in current Codex task history."
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "sequence_reviewed": true,
+        "mobile_simulated_view_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "desktop and simulated landscape mobile gameplay review; physical-device review outstanding"
+      }
+    },
+    {
+      "id": "jinx-cyberpunk-run-4x2-v1",
+      "role": "Jinx 2D side-scrolling run-cycle sprite atlas",
+      "path": "heroes/jinx-cyberpunk-run-4x2-v1.png",
+      "status": "superseded-candidate",
+      "technical": {
+        "dimensions": "1774x887",
+        "alpha": true,
+        "anchor": "full-body side profile, feet aligned per frame",
+        "frames": 8,
+        "grid": "4x2",
+        "filtering": "linear, sprite alpha-test 0.065"
+      },
+      "visual_locks": [
+        "blue and pink twin tails with follow-through",
+        "purple cyberpunk top, dark pants, rocket launcher",
+        "side profile running to screen right",
+        "same identity and proportions across 8 poses"
+      ],
+      "source": {
+        "kind": "AI-generated",
+        "url_or_tool": "OpenAI image generation",
+        "creator": "generated for this project",
+        "created_at": "2026-12-11",
+        "license": "Check current image-generation service terms before redistribution",
+        "attribution": "No third-party stock image used",
+        "prompt_or_source_record": "Created in current Codex task using public/assets/hero-lobby/jinx.png as identity reference; 4x2 run-cycle atlas."
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": "superseded by v2: fractional cells, low-alpha colored fringe and a weak loop seam"
+      }
+    },
+    {
+      "id": "jinx-cyberpunk-run-4x2-v2",
+      "role": "Jinx 2D horizontal run-cycle atlas for the Raid 2D pilot",
+      "path": "heroes/jinx-cyberpunk-run-4x2-1792-v2.png",
+      "status": "flat2d-playable-slice",
+      "technical": {
+        "dimensions": "1792x896",
+        "alpha": true,
+        "anchor": "side-profile; feet baseline per cell",
+        "frames": 8,
+        "grid": "4x2; 448x448 per cell",
+        "filtering": "linear with alphaTest 0.065"
+      },
+      "visual_locks": [
+        "blue and magenta braided hair",
+        "cyberpunk cap, fitted combat outfit, rocket launcher",
+        "eight-frame side-running sequence with consistent identity",
+        "transparent RGBA background and even 448px cells"
+      ],
+      "source": {
+        "kind": "AI-generated and mechanically normalized",
+        "url_or_tool": "OpenAI image generation; normalized to 1792x896 and alpha fringe below 14 cleared",
+        "creator": "generated for this project",
+        "created_at": "2026-12-11",
+        "license": "Check current image-generation service terms before redistribution",
+        "attribution": "No third-party stock image used",
+        "prompt_or_source_record": "Generated as a new transparent 4x2 side-running atlas for the Raid 2D pilot; no external image source."
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "displayed in the isolated playable slice; full-cycle loop and desktop/mobile in-engine review still pending"
+      }
+    },
+    {
+      "id": "loot-icons-3x2-v1",
+      "role": "Six rarity tiers of cyberpunk loot icons for inventory grids",
+      "path": "items/loot-icons-3x2-v1.png",
+      "status": "flat2d-playable-slice",
+      "technical": {
+        "dimensions": "1536x1024",
+        "alpha": true,
+        "anchor": "centered item render per cell",
+        "frames": 6,
+        "grid": "3x2",
+        "filtering": "linear, CSS atlas crop"
+      },
+      "visual_locks": [
+        "salvage silver cog",
+        "green charged battery",
+        "blue prism core",
+        "purple void relic",
+        "gold legendary module",
+        "red mythic reactor",
+        "consistent painted 3D game-item style"
+      ],
+      "source": {
+        "kind": "AI-generated",
+        "url_or_tool": "OpenAI image generation",
+        "creator": "generated for this project",
+        "created_at": "2026-12-11",
+        "license": "Check current image-generation service terms before redistribution",
+        "attribution": "No third-party stock image used",
+        "prompt_or_source_record": "Generated for the local flat 2D slice as a transparent 3x2 rarity icon atlas."
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "transparent alpha and dimensions checked; inventory crop visual review pending"
+      }
+    }
+  ],
+  "backlog": [
+    "Nine remaining hero-specific cyberpunk selection portraits and gameplay walk/idle atlases; retain original identity anchors and small Teemo proportions.",
+    "Hero-specific basic attack, Q/W/E/R cast, hit, death and summon action/VFX assets; only selected VFX currently integrated. One-shot actions need a readable anticipation/release/recovery and a smooth blend back to locomotion; sustained loops need a verified loop seam and a smooth exit.",
+    "Separate blue/red minion art with walk, attack, hit and death states; replace shader-only faction recolor after a paired art check.",
+    "Wolf alpha/elite and other neutral camp monsters with attack, hit, death, respawn poses; gameplay enemy behavior currently remains separate.",
+    "Animated chest open/close with rarity variants, and AI-generated tower/base/extraction point silhouettes.",
+    "Modular isometric road, corner, T-junction, crossroad, bridge and district landmark tile families; current walls remain cube placeholders.",
+    "3D GLB production track: image generation is not geometry generation. Any AI-generated GLB must pass mesh/UV/material/rig/license/runtime checks before replacing the current models."
+  ]
+}
