@@ -1,0 +1,728 @@
+{
+  "vision": {
+    "samples": [
+      {
+        "name": "inside-24",
+        "x": 117.9,
+        "z": 151.8,
+        "dist": 24,
+        "losExact": true,
+        "losCellCenter": true,
+        "cellCenter": {
+          "x": 118,
+          "z": 150
+        },
+        "visible": true,
+        "expect": true
+      },
+      {
+        "name": "outside-48",
+        "x": 89.2,
+        "z": 151.2,
+        "dist": 48,
+        "losExact": true,
+        "losCellCenter": true,
+        "cellCenter": {
+          "x": 90,
+          "z": 150
+        },
+        "visible": false,
+        "expect": false
+      },
+      {
+        "name": "behind-wall-22",
+        "x": 108,
+        "z": 119,
+        "dist": 30,
+        "losExact": false,
+        "losCellCenter": true,
+        "cellCenter": {
+          "x": 110,
+          "z": 118
+        },
+        "visible": false,
+        "expect": false
+      }
+    ],
+    "fogMeshExists": true
+  },
+  "visionShots": {
+    "insideUid": 3,
+    "outsideUid": 4,
+    "insideVisible": true,
+    "outsideVisible": false,
+    "insideBarHidden": false,
+    "outsideBarHidden": null
+  },
+  "grass": {
+    "movedTo": {
+      "x": 86,
+      "z": 74
+    },
+    "inBush": true,
+    "stillT": 0.6,
+    "stealthed": true
+  },
+  "fountain": {
+    "far": {
+      "dist": 88,
+      "fountainVisible": false,
+      "containersNear": [
+        {
+          "id": 5,
+          "visible": false
+        },
+        {
+          "id": 7,
+          "visible": false
+        },
+        {
+          "id": 9,
+          "visible": false
+        }
+      ],
+      "enemiesNear": []
+    },
+    "near": {
+      "dist": 10,
+      "fountainVisible": true,
+      "containersNear": [
+        {
+          "id": 5,
+          "visible": true
+        },
+        {
+          "id": 7,
+          "visible": true
+        },
+        {
+          "id": 9,
+          "visible": true
+        }
+      ],
+      "enemiesNear": []
+    }
+  },
+  "oracle": {
+    "revealed": 0,
+    "cd": 0,
+    "exploredCount": 784
+  },
+  "oracleAfter": {
+    "revealed": 26,
+    "cd": 75,
+    "globalRevealT": 2.93,
+    "exploredCount": 784,
+    "totalCells": 6400
+  },
+  "icons": [
+    {
+      "hero": "ezreal",
+      "file": "shots/icons/ezreal.png",
+      "info": {
+        "hero": "ezreal",
+        "skills": [
+          {
+            "k": "q",
+            "name": "秘术射击",
+            "renderedName": "秘术射击",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-01.png\")",
+            "atlasPos": "0% 0%",
+            "paths": 0
+          },
+          {
+            "k": "w",
+            "name": "精华跃动",
+            "renderedName": "精华跃动",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-01.png\")",
+            "atlasPos": "33.333% 0%",
+            "paths": 0
+          },
+          {
+            "k": "e",
+            "name": "奥术跃迁",
+            "renderedName": "奥术跃迁",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-01.png\")",
+            "atlasPos": "66.667% 0%",
+            "paths": 0
+          },
+          {
+            "k": "r",
+            "name": "精准弹幕",
+            "renderedName": "精准弹幕",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-01.png\")",
+            "atlasPos": "100% 0%",
+            "paths": 0
+          }
+        ]
+      }
+    },
+    {
+      "hero": "teemo",
+      "file": "shots/icons/teemo.png",
+      "info": {
+        "hero": "teemo",
+        "skills": [
+          {
+            "k": "q",
+            "name": "致盲吹箭",
+            "renderedName": "致盲吹箭",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-01.png\")",
+            "atlasPos": "0% 33.333%",
+            "paths": 0
+          },
+          {
+            "k": "w",
+            "name": "小莫快跑",
+            "renderedName": "小莫快跑",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-01.png\")",
+            "atlasPos": "33.333% 33.333%",
+            "paths": 0
+          },
+          {
+            "k": "e",
+            "name": "种蘑菇",
+            "renderedName": "种蘑菇",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-01.png\")",
+            "atlasPos": "66.667% 33.333%",
+            "paths": 0
+          },
+          {
+            "k": "r",
+            "name": "蘑菇弹幕",
+            "renderedName": "蘑菇弹幕",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-01.png\")",
+            "atlasPos": "100% 33.333%",
+            "paths": 0
+          }
+        ]
+      }
+    },
+    {
+      "hero": "lux",
+      "file": "shots/icons/lux.png",
+      "info": {
+        "hero": "lux",
+        "skills": [
+          {
+            "k": "q",
+            "name": "光之束缚",
+            "renderedName": "光之束缚",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-01.png\")",
+            "atlasPos": "0% 66.667%",
+            "paths": 0
+          },
+          {
+            "k": "w",
+            "name": "曲光屏障",
+            "renderedName": "曲光屏障",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-01.png\")",
+            "atlasPos": "33.333% 66.667%",
+            "paths": 0
+          },
+          {
+            "k": "e",
+            "name": "透光奇点",
+            "renderedName": "透光奇点",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-01.png\")",
+            "atlasPos": "66.667% 66.667%",
+            "paths": 0
+          },
+          {
+            "k": "r",
+            "name": "终极闪光",
+            "renderedName": "终极闪光",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-01.png\")",
+            "atlasPos": "100% 66.667%",
+            "paths": 0
+          }
+        ]
+      }
+    },
+    {
+      "hero": "garen",
+      "file": "shots/icons/garen.png",
+      "info": {
+        "hero": "garen",
+        "skills": [
+          {
+            "k": "q",
+            "name": "致命打击",
+            "renderedName": "致命打击",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-01.png\")",
+            "atlasPos": "0% 100%",
+            "paths": 0
+          },
+          {
+            "k": "w",
+            "name": "勇气",
+            "renderedName": "勇气",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-01.png\")",
+            "atlasPos": "33.333% 100%",
+            "paths": 0
+          },
+          {
+            "k": "e",
+            "name": "审判",
+            "renderedName": "审判",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-01.png\")",
+            "atlasPos": "66.667% 100%",
+            "paths": 0
+          },
+          {
+            "k": "r",
+            "name": "德玛西亚正义",
+            "renderedName": "德玛西亚正义",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-01.png\")",
+            "atlasPos": "100% 100%",
+            "paths": 0
+          }
+        ]
+      }
+    },
+    {
+      "hero": "ashe",
+      "file": "shots/icons/ashe.png",
+      "info": {
+        "hero": "ashe",
+        "skills": [
+          {
+            "k": "q",
+            "name": "射手专注",
+            "renderedName": "射手专注",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-02.png\")",
+            "atlasPos": "0% 0%",
+            "paths": 0
+          },
+          {
+            "k": "w",
+            "name": "万箭齐发",
+            "renderedName": "万箭齐发",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-02.png\")",
+            "atlasPos": "33.333% 0%",
+            "paths": 0
+          },
+          {
+            "k": "e",
+            "name": "鹰击长空",
+            "renderedName": "鹰击长空",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-02.png\")",
+            "atlasPos": "66.667% 0%",
+            "paths": 0
+          },
+          {
+            "k": "r",
+            "name": "魔法水晶箭",
+            "renderedName": "魔法水晶箭",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-02.png\")",
+            "atlasPos": "100% 0%",
+            "paths": 0
+          }
+        ]
+      }
+    },
+    {
+      "hero": "jinx",
+      "file": "shots/icons/jinx.png",
+      "info": {
+        "hero": "jinx",
+        "skills": [
+          {
+            "k": "q",
+            "name": "枪炮切换",
+            "renderedName": "枪炮切换",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-02.png\")",
+            "atlasPos": "0% 33.333%",
+            "paths": 0
+          },
+          {
+            "k": "w",
+            "name": "震荡电磁波",
+            "renderedName": "震荡电磁波",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-02.png\")",
+            "atlasPos": "33.333% 33.333%",
+            "paths": 0
+          },
+          {
+            "k": "e",
+            "name": "嚼火者手雷",
+            "renderedName": "嚼火者手雷",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-02.png\")",
+            "atlasPos": "66.667% 33.333%",
+            "paths": 0
+          },
+          {
+            "k": "r",
+            "name": "超究极死神飞弹",
+            "renderedName": "超究极死神飞弹",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-02.png\")",
+            "atlasPos": "100% 33.333%",
+            "paths": 0
+          }
+        ]
+      }
+    },
+    {
+      "hero": "ahri",
+      "file": "shots/icons/ahri.png",
+      "info": {
+        "hero": "ahri",
+        "skills": [
+          {
+            "k": "q",
+            "name": "欺诈宝珠",
+            "renderedName": "欺诈宝珠",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-02.png\")",
+            "atlasPos": "0% 66.667%",
+            "paths": 0
+          },
+          {
+            "k": "w",
+            "name": "妖异狐火",
+            "renderedName": "妖异狐火",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-02.png\")",
+            "atlasPos": "33.333% 66.667%",
+            "paths": 0
+          },
+          {
+            "k": "e",
+            "name": "魅惑妖术",
+            "renderedName": "魅惑妖术",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-02.png\")",
+            "atlasPos": "66.667% 66.667%",
+            "paths": 0
+          },
+          {
+            "k": "r",
+            "name": "灵魄突袭",
+            "renderedName": "灵魄突袭",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-02.png\")",
+            "atlasPos": "100% 66.667%",
+            "paths": 0
+          }
+        ]
+      }
+    },
+    {
+      "hero": "annie",
+      "file": "shots/icons/annie.png",
+      "info": {
+        "hero": "annie",
+        "skills": [
+          {
+            "k": "q",
+            "name": "碎裂之火",
+            "renderedName": "碎裂之火",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-02.png\")",
+            "atlasPos": "0% 100%",
+            "paths": 0
+          },
+          {
+            "k": "w",
+            "name": "焚烧",
+            "renderedName": "焚烧",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-02.png\")",
+            "atlasPos": "33.333% 100%",
+            "paths": 0
+          },
+          {
+            "k": "e",
+            "name": "熔岩护盾",
+            "renderedName": "熔岩护盾",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-02.png\")",
+            "atlasPos": "66.667% 100%",
+            "paths": 0
+          },
+          {
+            "k": "r",
+            "name": "提伯斯之怒",
+            "renderedName": "提伯斯之怒",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-02.png\")",
+            "atlasPos": "100% 100%",
+            "paths": 0
+          }
+        ]
+      }
+    },
+    {
+      "hero": "leona",
+      "file": "shots/icons/leona.png",
+      "info": {
+        "hero": "leona",
+        "skills": [
+          {
+            "k": "q",
+            "name": "破晓之盾",
+            "renderedName": "破晓之盾",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-03.png\")",
+            "atlasPos": "0% 0%",
+            "paths": 0
+          },
+          {
+            "k": "w",
+            "name": "日蚀",
+            "renderedName": "日蚀",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-03.png\")",
+            "atlasPos": "33.333% 0%",
+            "paths": 0
+          },
+          {
+            "k": "e",
+            "name": "天顶之刃",
+            "renderedName": "天顶之刃",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-03.png\")",
+            "atlasPos": "66.667% 0%",
+            "paths": 0
+          },
+          {
+            "k": "r",
+            "name": "日炎耀斑",
+            "renderedName": "日炎耀斑",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-03.png\")",
+            "atlasPos": "100% 0%",
+            "paths": 0
+          }
+        ]
+      }
+    },
+    {
+      "hero": "pyke",
+      "file": "shots/icons/pyke.png",
+      "info": {
+        "hero": "pyke",
+        "skills": [
+          {
+            "k": "q",
+            "name": "透骨尖钉",
+            "renderedName": "透骨尖钉",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-03.png\")",
+            "atlasPos": "0% 33.333%",
+            "paths": 0
+          },
+          {
+            "k": "w",
+            "name": "幽潭潜行",
+            "renderedName": "幽潭潜行",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-03.png\")",
+            "atlasPos": "33.333% 33.333%",
+            "paths": 0
+          },
+          {
+            "k": "e",
+            "name": "魅影浪洄",
+            "renderedName": "魅影浪洄",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-03.png\")",
+            "atlasPos": "66.667% 33.333%",
+            "paths": 0
+          },
+          {
+            "k": "r",
+            "name": "涌泉之恨",
+            "renderedName": "涌泉之恨",
+            "icon": true,
+            "svg": false,
+            "atlas": true,
+            "atlasSrc": "url(\"http://127.0.0.1:5173/assets/ui-ai/skill-atlas-03.png\")",
+            "atlasPos": "100% 33.333%",
+            "paths": 0
+          }
+        ]
+      }
+    }
+  ],
+  "augment": {
+    "levels": [],
+    "raritiesSameAcrossRerolls": null,
+    "before": [
+      {
+        "cls": "tier-白",
+        "name": "受击相位甲",
+        "rarity": "COMMON白阶强化",
+        "id": "flux_mantle"
+      },
+      {
+        "cls": "tier-白",
+        "name": "矢量推进器",
+        "rarity": "COMMON白阶强化",
+        "id": "vector_thrusters"
+      },
+      {
+        "cls": "tier-白",
+        "name": "开箱过载",
+        "rarity": "COMMON白阶强化",
+        "id": "adrenal_drive"
+      }
+    ],
+    "boxCls": "box augment-box",
+    "after": {
+      "cards": [
+        {
+          "cls": "tier-白",
+          "name": "空中火控",
+          "rarity": "COMMON白阶强化",
+          "id": "airborne_assault"
+        },
+        {
+          "cls": "tier-白",
+          "name": "矢量推进器",
+          "rarity": "COMMON白阶强化",
+          "id": "vector_thrusters"
+        },
+        {
+          "cls": "tier-白",
+          "name": "开箱过载",
+          "rarity": "COMMON白阶强化",
+          "id": "adrenal_drive"
+        }
+      ],
+      "refreshDisabled": [
+        true,
+        false,
+        false
+      ]
+    },
+    "recheck": [
+      "空中火控",
+      "矢量推进器",
+      "开箱过载"
+    ]
+  },
+  "errors": [],
+  "checks": {
+    "fogMeshPresent": true,
+    "visionBoundaryCorrect": true,
+    "cellSamplingArtifacts": [],
+    "enemyVisibilityFollowsFog": true,
+    "grassStealthWorks": true,
+    "fountainHiddenWhenFar": true,
+    "fountainVisibleWhenNear": true,
+    "oracleReveals": true,
+    "oracleKeepsCooldown": true,
+    "oracleDoesNotMarkAllExplored": true,
+    "allTenHeroesRendered": true,
+    "augmentCardsHaveTier": true,
+    "augmentRefreshKeepsTier": true,
+    "augmentRefreshChangesOnlyTargetSlot": true,
+    "augmentRefreshNeverRepeatsSeenCard": true,
+    "augmentRefreshIsOneUsePerSlot": true,
+    "noErrors": true
+  },
+  "pass": true
+}
