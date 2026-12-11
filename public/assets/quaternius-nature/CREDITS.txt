@@ -1,0 +1,4 @@
+Nature assets bundled from https://github.com/petroulacl/fps-buildings-env-kit
+Original models: Quaternius Stylized Nature MegaKit, CC0 1.0 (Public Domain)
+Included: Tree.glb, Pine.glb, Rock Medium.glb, Bush.glb
+Used as web-ready GLB models. Source pack repository also identifies Quaternius assets as CC0.

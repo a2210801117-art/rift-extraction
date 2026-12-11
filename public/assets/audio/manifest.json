@@ -1,0 +1,1394 @@
+{
+  "generatedAt": "2026-12-05T06:37:43.897Z",
+  "use": "个人非商用网页游戏原型；CC0 允许使用与再分发，保留来源便于追溯。",
+  "note": "原始 OGG 字节未修改；运行时仅调整增益、播放速率、淡入淡出与随机取用。",
+  "files": [
+    {
+      "file": "sfx/ui-click.ogg",
+      "bytes": 4876,
+      "sha256": "ccfb7fa0cccdd9faec0eb16033c732b1e308d139d80f799161495d58f7adcdb9",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/kenney_interfacesounds/Audio/click_001.ogg",
+      "mp3": {
+        "file": "sfx/ui-click.mp3",
+        "bytes": 2089,
+        "sha256": "113c45ef4ec67f3b2172ff93f1a8f1e876aac9c070766bac0b3c118e447d8efd",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 1,
+        "duration": 0.097,
+        "derivedFrom": "sfx/ui-click.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/ui-confirm.ogg",
+      "bytes": 8968,
+      "sha256": "063564703b6094d70718a3e787a55cc9141611e4ecd6b6637f8828f79b4a8c3a",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/kenney_interfacesounds/Audio/confirmation_001.ogg",
+      "mp3": {
+        "file": "sfx/ui-confirm.mp3",
+        "bytes": 5433,
+        "sha256": "828a7f10d626a606881104ea233d37e6406a035d6d47d704c6e08d29efe51f34",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 1,
+        "duration": 0.29,
+        "derivedFrom": "sfx/ui-confirm.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/ui-error.ogg",
+      "bytes": 7373,
+      "sha256": "46e67425d16339772e8d328fb36a49426c9467418686e11beeb71ff84b0f6433",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/kenney_interfacesounds/Audio/error_001.ogg",
+      "mp3": {
+        "file": "sfx/ui-error.mp3",
+        "bytes": 3343,
+        "sha256": "eda2832a06eab4032cc6336194bbcf373902666b8d5b796b10a3b312c3fe536b",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.162,
+        "derivedFrom": "sfx/ui-error.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/ui-bong.ogg",
+      "bytes": 4848,
+      "sha256": "d21d0f0b782445db579d11e2506b24cd1ac9d664ee33aeaf807761aa7b6fd710",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/kenney_interfacesounds/Audio/bong_001.ogg",
+      "mp3": {
+        "file": "sfx/ui-bong.mp3",
+        "bytes": 2507,
+        "sha256": "8a1da12d3895a9f60e134c4300d45124bd46fa12fc89c19f81b911c628463fdb",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 1,
+        "duration": 0.12,
+        "derivedFrom": "sfx/ui-bong.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/ui-pluck.ogg",
+      "bytes": 6317,
+      "sha256": "be97ec4893a02d6eccfb678daa76c83e34cb2583b834ec2593d2641def739fa4",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/kenney_interfacesounds/Audio/pluck_001.ogg",
+      "mp3": {
+        "file": "sfx/ui-pluck.mp3",
+        "bytes": 2089,
+        "sha256": "57d895aceddb78503bed7711f99142bdfe2d9c817a01e76dd650d5ae06b5fdcb",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.1,
+        "derivedFrom": "sfx/ui-pluck.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/blade-1.ogg",
+      "bytes": 15142,
+      "sha256": "caf7a7cb9b25cda4bd487c1d12d18b74a34bb18c816fd67277cf3c8d7ef32a3a",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/80-CC0-RPG-SFX/blade_01.ogg",
+      "mp3": {
+        "file": "sfx/blade-1.mp3",
+        "bytes": 5433,
+        "sha256": "81eeec32abc928236a7fd7ac6de46130533e900af98b2ff510b665d87efdef7a",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.291,
+        "derivedFrom": "sfx/blade-1.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/blade-2.ogg",
+      "bytes": 17776,
+      "sha256": "c770afec8f62f14d3d082d5437c5cec28e2751d393df645ddd938eabc2588abd",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/80-CC0-RPG-SFX/blade_02.ogg",
+      "mp3": {
+        "file": "sfx/blade-2.mp3",
+        "bytes": 5433,
+        "sha256": "376d80c0817fcaa733e1667653dedfa339186c1720565f90058618200e8ecdda",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.313,
+        "derivedFrom": "sfx/blade-2.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/blade-3.ogg",
+      "bytes": 15184,
+      "sha256": "2cd9e6926f4602a4350e703eeae4df520053e290f358ab692632d651ad368a7c",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/80-CC0-RPG-SFX/blade_03.ogg",
+      "mp3": {
+        "file": "sfx/blade-3.mp3",
+        "bytes": 7105,
+        "sha256": "ebb728d51da6a5497c74f5623c1f9a40531707941eba40d06e85713a917a1f63",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.396,
+        "derivedFrom": "sfx/blade-3.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/cast-arcane-1.ogg",
+      "bytes": 29121,
+      "sha256": "09821a53c418c5eeeac4fa25bada9d245e822fed302eeeae9ae4151522a45ae5",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/80-CC0-RPG-SFX/spell_01.ogg",
+      "mp3": {
+        "file": "sfx/cast-arcane-1.mp3",
+        "bytes": 10866,
+        "sha256": "451eb566a77af6656be964e14eb395d96aa6a7b2c700997dff3cdf35cee88fa1",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.633,
+        "derivedFrom": "sfx/cast-arcane-1.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/cast-arcane-2.ogg",
+      "bytes": 25118,
+      "sha256": "bf9c48b76921e56aa266172d969a2c08215d6ce0ffae7c3584f23fa05d3f8bd4",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/80-CC0-RPG-SFX/spell_02.ogg",
+      "mp3": {
+        "file": "sfx/cast-arcane-2.mp3",
+        "bytes": 9195,
+        "sha256": "78369d290028c4877555310f32971d854cd546d006fc8bd9d625281d2711ee69",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.546,
+        "derivedFrom": "sfx/cast-arcane-2.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/cast-fire-1.ogg",
+      "bytes": 39482,
+      "sha256": "02fa3a2c6e79e868e546802f45127c5cdda69aba6d5a24ac997ea66f81a816cb",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/80-CC0-RPG-SFX/spell_fire_01.ogg",
+      "mp3": {
+        "file": "sfx/cast-fire-1.mp3",
+        "bytes": 17554,
+        "sha256": "4a9057a74da34b4f81e39ad924c5ebcbbbf4001c8a33f56db4add1be359063bd",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 1.057,
+        "derivedFrom": "sfx/cast-fire-1.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/cast-fire-2.ogg",
+      "bytes": 71801,
+      "sha256": "2e4edee4ff8d7898198f1ab5213e086965e14a665cb947d53759505e28ddd3e4",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/80-CC0-RPG-SFX/spell_fire_03.ogg",
+      "mp3": {
+        "file": "sfx/cast-fire-2.mp3",
+        "bytes": 31346,
+        "sha256": "be92e7e6ff51124bcad4fc501448e389ced0d2d762c62fd5a7a5a0aadfa5a12f",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 1.927,
+        "derivedFrom": "sfx/cast-fire-2.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/cast-fire-3.ogg",
+      "bytes": 54658,
+      "sha256": "18025b21a4ecb3b41acc0dccb0697a8930262109ea198ff8c5ef0853d3ed1cfa",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/80-CC0-RPG-SFX/spell_fire_05.ogg",
+      "mp3": {
+        "file": "sfx/cast-fire-3.mp3",
+        "bytes": 20480,
+        "sha256": "3ab44d82d659aed17eb0a6a2f13b81e0437efc829181675303f45ad9bbfcacf2",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 1.245,
+        "derivedFrom": "sfx/cast-fire-3.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/cast-fire-4.ogg",
+      "bytes": 24862,
+      "sha256": "bb13cef9c0b0b4ec7f9335c356b14814c88418abd85dd3747cb62469e9ada93f",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/80-CC0-RPG-SFX/spell_fire_07.ogg",
+      "mp3": {
+        "file": "sfx/cast-fire-4.mp3",
+        "bytes": 10866,
+        "sha256": "35f76c21ed7cb16ee9836be59eb7f00aee976fbefe91315b31b6d41feab50f73",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.651,
+        "derivedFrom": "sfx/cast-fire-4.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/impact-light-1.ogg",
+      "bytes": 5827,
+      "sha256": "f0e982611e97512fee5f777986b67e8b435434b601f94992ec044f7e89fb5acb",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/kenney_impactsounds/Audio/impactGeneric_light_000.ogg",
+      "mp3": {
+        "file": "sfx/impact-light-1.mp3",
+        "bytes": 2925,
+        "sha256": "1f8f71e51968d43dd7f1d69be57e5c3e79733c701bcbfd1d7b20f221c917c364",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.138,
+        "derivedFrom": "sfx/impact-light-1.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/impact-light-2.ogg",
+      "bytes": 5636,
+      "sha256": "c3cd1c073d186ae8fa35788ba94de581f1826e7427a7bb26490b2695fac18efa",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/kenney_impactsounds/Audio/impactGeneric_light_001.ogg",
+      "mp3": {
+        "file": "sfx/impact-light-2.mp3",
+        "bytes": 2507,
+        "sha256": "716813a7f9cbcf35e352a06e6a7754d1cd5cb5703794bcfec42712a1d0c109f3",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.115,
+        "derivedFrom": "sfx/impact-light-2.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/impact-punch-1.ogg",
+      "bytes": 8800,
+      "sha256": "486988aa2d6440ffc4c62a0e8ccf3c23673ba84424bd4723378d451b7255eb5c",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/kenney_impactsounds/Audio/impactPunch_medium_000.ogg",
+      "mp3": {
+        "file": "sfx/impact-punch-1.mp3",
+        "bytes": 7523,
+        "sha256": "c674b4ae220ef752531f443f639ac8e0b1b5ea8dc795faec07589a2a412b0cb9",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.431,
+        "derivedFrom": "sfx/impact-punch-1.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/impact-punch-2.ogg",
+      "bytes": 8701,
+      "sha256": "e71d23abcc3f10d9d6bc9615b2a431fff70b12333a5fcdd9964457564ace4349",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/kenney_impactsounds/Audio/impactPunch_medium_001.ogg",
+      "mp3": {
+        "file": "sfx/impact-punch-2.mp3",
+        "bytes": 7105,
+        "sha256": "905e5ae42b69e91ba7d90d4260f92a3a7e6091538f680d63de1e469963175ff3",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.402,
+        "derivedFrom": "sfx/impact-punch-2.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/impact-heavy-1.ogg",
+      "bytes": 6110,
+      "sha256": "e07045693e4a2b3d165c424e3dab4c781d9ff8880a386880ac89a51315d7f831",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/kenney_impactsounds/Audio/impactMetal_heavy_000.ogg",
+      "mp3": {
+        "file": "sfx/impact-heavy-1.mp3",
+        "bytes": 3343,
+        "sha256": "22299ac4bf3a872fcb32072cdad924103fda0109cae3879ab0e6fbacfcac18a5",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.165,
+        "derivedFrom": "sfx/impact-heavy-1.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/impact-heavy-2.ogg",
+      "bytes": 7279,
+      "sha256": "83554049f81f4db9209379e103c30bfa63f65c42189a03f300b045c2c82e23ae",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/kenney_impactsounds/Audio/impactMetal_heavy_001.ogg",
+      "mp3": {
+        "file": "sfx/impact-heavy-2.mp3",
+        "bytes": 6269,
+        "sha256": "4eff990e6f0078c31d2060126498c57eab5c5db22640f0f497fd74313768bc8d",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.356,
+        "derivedFrom": "sfx/impact-heavy-2.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/impact-soft-1.ogg",
+      "bytes": 5351,
+      "sha256": "7d3ba0bb5e60a11b5d3e558c141303dcf494256675fbf753c0d252d2cf0481e3",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/kenney_impactsounds/Audio/impactSoft_medium_000.ogg",
+      "mp3": {
+        "file": "sfx/impact-soft-1.mp3",
+        "bytes": 2507,
+        "sha256": "ad31464d9fd61c835e88a8783d4787fdaf671a0460a4ac5555628fdcbcd3c98e",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.115,
+        "derivedFrom": "sfx/impact-soft-1.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/impact-wood-1.ogg",
+      "bytes": 6575,
+      "sha256": "1723a9fd25103ed41af06054814e84e65f4a772bac86ab2dc927da93d9592ff5",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/kenney_impactsounds/Audio/impactWood_medium_000.ogg",
+      "mp3": {
+        "file": "sfx/impact-wood-1.mp3",
+        "bytes": 5851,
+        "sha256": "a753c57458ba193ee7e3524e9f6bcdf7f0c5ab9fbb1d35c7822ae0015ffdc09e",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.33,
+        "derivedFrom": "sfx/impact-wood-1.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/impact-glass-1.ogg",
+      "bytes": 6526,
+      "sha256": "d750cf88097d0c3e69920e6e14496e1444e1a9da01aa4cca8f5ec8cb44c57b4f",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/kenney_impactsounds/Audio/impactGlass_light_000.ogg",
+      "mp3": {
+        "file": "sfx/impact-glass-1.mp3",
+        "bytes": 3761,
+        "sha256": "c08946d19ccb9e40ca439f2fd490275f39c15d2fcbbb42449bd83cc6180d299a",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.208,
+        "derivedFrom": "sfx/impact-glass-1.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/bang-1.ogg",
+      "bytes": 37156,
+      "sha256": "5f4c32527a74b73c1ba9f5914bb7881f96068f29435be241c4de7c9020e3e638",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/25-CC0-bang-sfx/bang_01.ogg",
+      "mp3": {
+        "file": "sfx/bang-1.mp3",
+        "bytes": 17136,
+        "sha256": "4e464b4cbaea1bb71ae8e467bd6c956676f046d1d6d51aeabd00bf221dc9f32c",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 1.034,
+        "derivedFrom": "sfx/bang-1.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/bang-2.ogg",
+      "bytes": 25714,
+      "sha256": "b823f53557ca9702f57b3f9e997fc92d5b87da99d464309d14199aabf2d620c4",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/25-CC0-bang-sfx/bang_03.ogg",
+      "mp3": {
+        "file": "sfx/bang-2.mp3",
+        "bytes": 17972,
+        "sha256": "1e5b764d195572d6b567c0761c5599066e009154f84170ec1239531e975d9526",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 1.09,
+        "derivedFrom": "sfx/bang-2.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/cannon-1.ogg",
+      "bytes": 54484,
+      "sha256": "e87ca0ee6b53da1f21cd9086cb75f456495871618fdfed63388bd2208a872596",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/25-CC0-bang-sfx/cannon_01.ogg",
+      "mp3": {
+        "file": "sfx/cannon-1.mp3",
+        "bytes": 20480,
+        "sha256": "272314dd73bc169c17667d3dc159be6ce6a77982633aecf900957e937ce50ae2",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 1.238,
+        "derivedFrom": "sfx/cannon-1.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/creature-hurt-1.ogg",
+      "bytes": 17185,
+      "sha256": "9948f9ce067e1aae7bd780e974d51ceae03f2611a52afffb0e092ba47e9dc8e1",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/80-CC0-RPG-SFX/creature_hurt_01.ogg",
+      "mp3": {
+        "file": "sfx/creature-hurt-1.mp3",
+        "bytes": 10449,
+        "sha256": "3187c0dcd044842d5bb2037735115e98382b111da84e8bddd7ae72ab27a59fb8",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.621,
+        "derivedFrom": "sfx/creature-hurt-1.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/creature-hurt-2.ogg",
+      "bytes": 20959,
+      "sha256": "a4ea983e62ace874754c51d78239bd8b6532227119bd511c38fa827b2ccbca70",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/80-CC0-RPG-SFX/creature_hurt_02.ogg",
+      "mp3": {
+        "file": "sfx/creature-hurt-2.mp3",
+        "bytes": 11284,
+        "sha256": "e20d566ec0f3b0ef0fad6c02524aa50d62e8c221f17d7588a9bf4a63de58827d",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.678,
+        "derivedFrom": "sfx/creature-hurt-2.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/creature-die-1.ogg",
+      "bytes": 15883,
+      "sha256": "b34a816a401c5d80c77a61dabbedef7d1918a01320bbb67286c70f22db4acd43",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/80-CC0-RPG-SFX/creature_die_01.ogg",
+      "mp3": {
+        "file": "sfx/creature-die-1.mp3",
+        "bytes": 17554,
+        "sha256": "2ffaa8c7b4960840a823e511f96f7d6dcbd4f4911e1dfe8234a4cdb11b06132b",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 1.06,
+        "derivedFrom": "sfx/creature-die-1.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/creature-roar-1.ogg",
+      "bytes": 15061,
+      "sha256": "ca1b9198490f29037e6e6487dd6db6165ca8b2583a445c0edd6b9f474d2d1f5f",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/80-CC0-RPG-SFX/creature_roar_01.ogg",
+      "mp3": {
+        "file": "sfx/creature-roar-1.mp3",
+        "bytes": 10866,
+        "sha256": "8c7be2a268bc4adf8a3bd96dd4f6db698b026e4445620a2d80722c98c9a837b4",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.64,
+        "derivedFrom": "sfx/creature-roar-1.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/creature-roar-2.ogg",
+      "bytes": 23375,
+      "sha256": "3571f6372012fdebb2a38ef89e18a6137b3f17d519f1259aafeb166dbdd94195",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/80-CC0-RPG-SFX/creature_roar_03.ogg",
+      "mp3": {
+        "file": "sfx/creature-roar-2.mp3",
+        "bytes": 19226,
+        "sha256": "ef5ad6b2eb60f590c3610f47ff27169b2c737c3da9a7be1981b654a1e5783fd1",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 1.163,
+        "derivedFrom": "sfx/creature-roar-2.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/creature-monster-1.ogg",
+      "bytes": 12446,
+      "sha256": "28d047e95058cecc3513eb831d14072318526fcb9207d8a50aad0f666e17893a",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/80-CC0-RPG-SFX/creature_monster_01.ogg",
+      "mp3": {
+        "file": "sfx/creature-monster-1.mp3",
+        "bytes": 4597,
+        "sha256": "2b44e561df74baca31d57ce363a438630cffba09feb030e967a855fb82970392",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.258,
+        "derivedFrom": "sfx/creature-monster-1.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/creature-monster-2.ogg",
+      "bytes": 21818,
+      "sha256": "b13abf8c710750bb3699ae61b450fc7c12e92cb9c180581b0f1a681f7f692c8b",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/80-CC0-RPG-SFX/creature_monster_03.ogg",
+      "mp3": {
+        "file": "sfx/creature-monster-2.mp3",
+        "bytes": 16300,
+        "sha256": "8c4eaa7ec758d061d29707735414b59b26489b0e43a6bd5854d09dc9b7c827a1",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.991,
+        "derivedFrom": "sfx/creature-monster-2.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/creature-slime-1.ogg",
+      "bytes": 35353,
+      "sha256": "746d6ef073abfadd43fe184c50c6a2528350d4f566f2c0f54cd51ff0eb665118",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/80-CC0-RPG-SFX/creature_slime_01.ogg",
+      "mp3": {
+        "file": "sfx/creature-slime-1.mp3",
+        "bytes": 11284,
+        "sha256": "a8c85b27a90c2a5caeb1e6c8a93d1fcb25343f4502648991f99662160a3af001",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.672,
+        "derivedFrom": "sfx/creature-slime-1.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/creature-slime-2.ogg",
+      "bytes": 27560,
+      "sha256": "0edd014144dbce5ff0386647c25e0c206ae3b382a16683240ab188bd926da8eb",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/80-CC0-RPG-SFX/creature_slime_03.ogg",
+      "mp3": {
+        "file": "sfx/creature-slime-2.mp3",
+        "bytes": 8359,
+        "sha256": "63eb729adbbb7fc1f2c77972871ae84529e06998261878792a2a87b96059edf9",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.482,
+        "derivedFrom": "sfx/creature-slime-2.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/minion-hurt-1.ogg",
+      "bytes": 24174,
+      "sha256": "619f9f2b4bc6cb013b4a62d0ef515a11e4be3a73c9d78c7c12ec5669b166d2cd",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/80-CC0-creature-SFX/hurt_01.ogg",
+      "mp3": {
+        "file": "sfx/minion-hurt-1.mp3",
+        "bytes": 8359,
+        "sha256": "5e4894a425d0987a3b7a82977be16ae020d1c69a01e21df21ea9e9e6ac7432a6",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.495,
+        "derivedFrom": "sfx/minion-hurt-1.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/minion-hurt-2.ogg",
+      "bytes": 24204,
+      "sha256": "53e0ff510ef43f583befea63af23af1d82ddb993b981f7c3c0e7eb5f0f9d21ab",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/80-CC0-creature-SFX/hurt_03.ogg",
+      "mp3": {
+        "file": "sfx/minion-hurt-2.mp3",
+        "bytes": 7941,
+        "sha256": "71b54295413e4539219c4cf9285322fa1589538e1c610d26d53efe1d7ac5db0c",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.458,
+        "derivedFrom": "sfx/minion-hurt-2.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/minion-die-1.ogg",
+      "bytes": 20095,
+      "sha256": "d592dfbbe36a5e3e4b7dcaaa13498e50c59319d6df443c309858affb69336523",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/80-CC0-creature-sfx-2/die_01.ogg",
+      "mp3": {
+        "file": "sfx/minion-die-1.mp3",
+        "bytes": 8359,
+        "sha256": "2bf97b1e7ca6d89bf1cbd4586d0dfc76f5bb8189be10a7254f03a617cfbb8326",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.472,
+        "derivedFrom": "sfx/minion-die-1.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/minion-die-2.ogg",
+      "bytes": 21582,
+      "sha256": "59f9188919b50d40da3c9dd94e00c2d1c0db915ecc5b2eddfbf574743651c836",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/80-CC0-creature-sfx-2/die_03.ogg",
+      "mp3": {
+        "file": "sfx/minion-die-2.mp3",
+        "bytes": 11284,
+        "sha256": "f4d62fca04fc3d63c86b778127a60069f7e4d3188b938dedc73b5d8d72819b82",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.656,
+        "derivedFrom": "sfx/minion-die-2.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/grunt-1.ogg",
+      "bytes": 24912,
+      "sha256": "73ee84f2bb3e1b371a72dd66a09f150c98c9000bcb735c3bdd7f607e59385206",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/80-CC0-creature-SFX/grunt_01.ogg",
+      "mp3": {
+        "file": "sfx/grunt-1.mp3",
+        "bytes": 15464,
+        "sha256": "82b40f2f16eb9f90e4e324426ef7ccf20d9561149589b2e79b83e4f0724f8789",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.933,
+        "derivedFrom": "sfx/grunt-1.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/grunt-2.ogg",
+      "bytes": 26099,
+      "sha256": "f2a23b32fcf9cbdabf059339d346ce7eead018fda778067827e71b96936989f1",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/80-CC0-creature-SFX/grunt_03.ogg",
+      "mp3": {
+        "file": "sfx/grunt-2.mp3",
+        "bytes": 11284,
+        "sha256": "8c2f8251f661aea8d64e48dac4f09b95dc410f3a173ad133d7c8414e7dca44fd",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.666,
+        "derivedFrom": "sfx/grunt-2.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/player-hurt-1.ogg",
+      "bytes": 25825,
+      "sha256": "9c4e9cf68b2d5804b0becb649fe3af0cc83b274846f0da8be60be21373d2580e",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/80-CC0-creature-sfx-2/human_01.ogg",
+      "mp3": {
+        "file": "sfx/player-hurt-1.mp3",
+        "bytes": 10449,
+        "sha256": "4c270908f9b9e40bd9af5645f46a4882c398cd76888d4f2e19ddd0d5dba39da5",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.623,
+        "derivedFrom": "sfx/player-hurt-1.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/player-hurt-2.ogg",
+      "bytes": 29198,
+      "sha256": "a0d24f9031b57b2e48a8ff73050a7ba686b1311e5f91a6fe27c9b86b40d03b50",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/80-CC0-creature-sfx-2/human_03.ogg",
+      "mp3": {
+        "file": "sfx/player-hurt-2.mp3",
+        "bytes": 12956,
+        "sha256": "d2f1b54fee1c765561c212f8e51296201db2f2663e1f30ba399ce6a353f1fb87",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.772,
+        "derivedFrom": "sfx/player-hurt-2.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/footstep-1.ogg",
+      "bytes": 8290,
+      "sha256": "9d49497777405d78d7cf7f2888e28277f3a23192300cfd1d79d54876b20f479f",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/kenney_impactsounds/Audio/footstep_grass_000.ogg",
+      "mp3": {
+        "file": "sfx/footstep-1.mp3",
+        "bytes": 12956,
+        "sha256": "43bcaabfaf01444e71ee18e046d75c8e099f1638dbad7efd94cf91716be6c675",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.775,
+        "derivedFrom": "sfx/footstep-1.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/footstep-2.ogg",
+      "bytes": 8313,
+      "sha256": "fb28781bd22b2eefdc14077f1adf5c94d7fe9c3a130194633b55f3e0d39d9f04",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/kenney_impactsounds/Audio/footstep_grass_001.ogg",
+      "mp3": {
+        "file": "sfx/footstep-2.mp3",
+        "bytes": 11284,
+        "sha256": "eb7622658808d5cce7ea5a09c51087798964a154c8e4a2c7646c366bec1cae88",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.671,
+        "derivedFrom": "sfx/footstep-2.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/footstep-3.ogg",
+      "bytes": 8278,
+      "sha256": "73a520139f5be716a403bfe9c80e0e94d1e61d8e9de04a354b336392164b53dc",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/kenney_impactsounds/Audio/footstep_grass_002.ogg",
+      "mp3": {
+        "file": "sfx/footstep-3.mp3",
+        "bytes": 11702,
+        "sha256": "6561db5b225e5bf83b644f9a132ece7f07f06e96cd6547f4e9bb8abcf05b4cc4",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.69,
+        "derivedFrom": "sfx/footstep-3.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/footstep-hard-1.ogg",
+      "bytes": 5808,
+      "sha256": "d7267e183067757c92c169de2a379abea592cfca6b39bb2e8feea15221ad79fe",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/kenney_impactsounds/Audio/footstep_concrete_000.ogg",
+      "mp3": {
+        "file": "sfx/footstep-hard-1.mp3",
+        "bytes": 2089,
+        "sha256": "412f92784e09de15f6466b41ba6e8adff9eca4bd0a288f8f5167dbf4b1fe7004",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.103,
+        "derivedFrom": "sfx/footstep-hard-1.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/footstep-hard-2.ogg",
+      "bytes": 6308,
+      "sha256": "507a75eb19b897087855a3be3cf11a12d7fa37d143ad535eeebe0b8031c7325d",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/kenney_impactsounds/Audio/footstep_concrete_001.ogg",
+      "mp3": {
+        "file": "sfx/footstep-hard-2.mp3",
+        "bytes": 2507,
+        "sha256": "f8bd1c100d8c8e786afcedfd7d3928ea5dd44be7ab4098334612da93933ac23e",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.105,
+        "derivedFrom": "sfx/footstep-hard-2.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/pickup-gem.ogg",
+      "bytes": 14690,
+      "sha256": "8a5d2964febb0c69cc4df2ee5257d173f2cae6960d9534df0001dbf356f27028",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/80-CC0-RPG-SFX/item_gem_01.ogg",
+      "mp3": {
+        "file": "sfx/pickup-gem.mp3",
+        "bytes": 4597,
+        "sha256": "37762ba2646877d93963e47742ca3125b14bf792c3dec0880350cd1e1b2cbe92",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.247,
+        "derivedFrom": "sfx/pickup-gem.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/pickup-coin.ogg",
+      "bytes": 18985,
+      "sha256": "4e701b281a4f88768beccbe87af4574d13ac5a4bc5cab6c522f0e79823d6e428",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/80-CC0-RPG-SFX/item_coins_01.ogg",
+      "mp3": {
+        "file": "sfx/pickup-coin.mp3",
+        "bytes": 7105,
+        "sha256": "05ade98b4d3d846a9e52a87cb2cce72ac9d0fa672e545f79a80e0fdd93d03d82",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.406,
+        "derivedFrom": "sfx/pickup-coin.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/search-cloth.ogg",
+      "bytes": 16508,
+      "sha256": "ddb93a3671233f95da0e0b10367f082f7eb42fa6caaddcf776410aa8833c747d",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/kenney_rpgaudio/Audio/cloth1.ogg",
+      "mp3": {
+        "file": "sfx/search-cloth.mp3",
+        "bytes": 11284,
+        "sha256": "43b61396dd4fa06a14830eaa73d039e0a390f52848c61ebcbd6f91151cff31ec",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.661,
+        "derivedFrom": "sfx/search-cloth.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/search-creak.ogg",
+      "bytes": 15761,
+      "sha256": "8a346186fd297254248cab8e8117060a52a5cf2a84f603153a762108550ea95e",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/kenney_rpgaudio/Audio/creak1.ogg",
+      "mp3": {
+        "file": "sfx/search-creak.mp3",
+        "bytes": 11284,
+        "sha256": "e8823953927f5fa7d823d7c68ba4b17e03fd3f7e12334a9fdbbd1a37c381b415",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.661,
+        "derivedFrom": "sfx/search-creak.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/jingle-win.ogg",
+      "bytes": 14004,
+      "sha256": "baf50beffc4cc2dbb92c9d596a22732a8b5249c7648b681c0df6d0af6c561478",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/kenney_musicjingles/Audio/Pizzicato jingles/jingles_PIZZI10.ogg",
+      "mp3": {
+        "file": "sfx/jingle-win.mp3",
+        "bytes": 13374,
+        "sha256": "9a6405623b514f9e9912a40a8c3d4290200d1851ed71b17a2efbb53a33bbb8e2",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.797,
+        "derivedFrom": "sfx/jingle-win.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/jingle-lose.ogg",
+      "bytes": 19137,
+      "sha256": "91870588924e0e498c6eb8d4f4ccf8595c9e7dc51fb553797b551062e642ce7c",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/kenney_musicjingles/Audio/Pizzicato jingles/jingles_PIZZI07.ogg",
+      "mp3": {
+        "file": "sfx/jingle-lose.mp3",
+        "bytes": 21733,
+        "sha256": "cfd2fea3dccce9725f6da7b012ebdb79f5089299747a7adec08b0234120ebdfa",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 1.324,
+        "derivedFrom": "sfx/jingle-lose.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/jingle-alert.ogg",
+      "bytes": 8445,
+      "sha256": "8b17f8af468e06cc158d5afb3853fde2e4baf9dc072b7f65b9a0fe8cb083ef2c",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/kenney_musicjingles/Audio/Hit jingles/jingles_HIT16.ogg",
+      "mp3": {
+        "file": "sfx/jingle-alert.mp3",
+        "bytes": 5433,
+        "sha256": "df01aef950e28437be9e13dd9e9492e4ba396915083704b5b197ceba77f89638",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.29,
+        "derivedFrom": "sfx/jingle-alert.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "sfx/jingle-level.ogg",
+      "bytes": 14057,
+      "sha256": "f39a24acc1a4be5e10628e43ca049c24a1e94c6f8d2953506cb000d5da5761cd",
+      "source": {
+        "repository": "https://github.com/Silentnoob21/cc0-public-domain-sounds",
+        "licenseUrl": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/LICENSE",
+        "license": "CC0 1.0 Universal",
+        "credit": "Kenney / rubberduck 等 CC0 音效合集（仓库汇总）"
+      },
+      "upstream": "https://raw.githubusercontent.com/Silentnoob21/cc0-public-domain-sounds/main/kenney_musicjingles/Audio/8-Bit jingles/jingles_NES16.ogg",
+      "mp3": {
+        "file": "sfx/jingle-level.mp3",
+        "bytes": 8777,
+        "sha256": "6d481907215ff4fb6f51efc256155bfaa15207dfb98f7401e8b6f86df731f4bc",
+        "kbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.515,
+        "derivedFrom": "sfx/jingle-level.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "music/combat-fast.ogg",
+      "bytes": 217082,
+      "sha256": "21f9052750000f52c17738b50f3a1a414ddf8e2cd0a28ff0b405ba2872c577d7",
+      "source": {
+        "repository": "https://github.com/osdeving/borrow-fighters",
+        "attribution": "https://github.com/osdeving/borrow-fighters/blob/main/assets/audio/ATTRIBUTION.md",
+        "license": "CC0 1.0 Universal",
+        "credit": "Fast Fight by Ville Nousiainen, loop edit by XCVG; Determined Pursuit by Emma_MA; Menu Loop by Akikazer"
+      },
+      "upstream": "https://raw.githubusercontent.com/osdeving/borrow-fighters/main/assets/audio/music/combat-loop.ogg",
+      "mp3": {
+        "file": "music/combat-fast.mp3",
+        "bytes": 496327,
+        "sha256": "76e4c42a192bf1ac9bbf9deb9dd425d464a2ff13fc7ba2292a4864e21746871c",
+        "kbps": 160,
+        "sampleRate": 44100,
+        "channels": 1,
+        "duration": 24.765,
+        "derivedFrom": "music/combat-fast.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "music/combat-epic.ogg",
+      "bytes": 1762655,
+      "sha256": "d3a1251427314f8d0b0902860e7b8fa85a8ad8bfdf4c5671dcbca0c4bb3dea04",
+      "source": {
+        "repository": "https://github.com/osdeving/borrow-fighters",
+        "attribution": "https://github.com/osdeving/borrow-fighters/blob/main/assets/audio/ATTRIBUTION.md",
+        "license": "CC0 1.0 Universal",
+        "credit": "Fast Fight by Ville Nousiainen, loop edit by XCVG; Determined Pursuit by Emma_MA; Menu Loop by Akikazer"
+      },
+      "upstream": "https://raw.githubusercontent.com/osdeving/borrow-fighters/main/assets/audio/music/combat-determined-pursuit.ogg",
+      "mp3": {
+        "file": "music/combat-epic.mp3",
+        "bytes": 2160849,
+        "sha256": "50f82c1cdb87132cd7a222ebcaf9730ce7bd064a3119ce2df567411c62311c5a",
+        "kbps": 160,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 108,
+        "derivedFrom": "music/combat-epic.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "music/boss-epic.ogg",
+      "bytes": 1794508,
+      "sha256": "c758b599d37bdbbbe7f5ce2a128d2b0342ef9acd4c230f4b272297f8970be3d4",
+      "source": {
+        "repository": "https://github.com/jiajie96/demongate",
+        "attribution": "https://github.com/jiajie96/demongate/blob/main/assets/audio/CREDITS.md",
+        "license": "CC0 1.0 Universal",
+        "credit": "Epic Boss Battle by Juhani Junkala"
+      },
+      "upstream": "https://raw.githubusercontent.com/jiajie96/demongate/main/assets/audio/music/epic_boss.ogg",
+      "mp3": {
+        "file": "music/boss-epic.mp3",
+        "bytes": 2469616,
+        "sha256": "1c35694d78003d45da0457e3aa3397e319a7365ca656bbf8a46e0166a8e06bd3",
+        "kbps": 160,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 123.429,
+        "derivedFrom": "music/boss-epic.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    },
+    {
+      "file": "music/menu.ogg",
+      "bytes": 277132,
+      "sha256": "027c219d10b47a6c69b1bfa472987a0fcfb04c4e7e93902731daf0dfb9975171",
+      "source": {
+        "repository": "https://github.com/osdeving/borrow-fighters",
+        "attribution": "https://github.com/osdeving/borrow-fighters/blob/main/assets/audio/ATTRIBUTION.md",
+        "license": "CC0 1.0 Universal",
+        "credit": "Fast Fight by Ville Nousiainen, loop edit by XCVG; Determined Pursuit by Emma_MA; Menu Loop by Akikazer"
+      },
+      "upstream": "https://raw.githubusercontent.com/osdeving/borrow-fighters/main/assets/audio/music/menu-loop.ogg",
+      "mp3": {
+        "file": "music/menu.mp3",
+        "bytes": 296229,
+        "sha256": "329b004ad8cb749aac126fa6e4e613777e9a4fd3225cb1f3e2aa612e5c274cbf",
+        "kbps": 160,
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 14.768,
+        "derivedFrom": "music/menu.ogg",
+        "note": "由 scripts/export-mp3.mjs 从同目录 OGG 转码，仅格式转换，未改动内容"
+      }
+    }
+  ],
+  "mp3Export": {
+    "generatedAt": "2026-12-05T07:06:30.801Z",
+    "encoder": "lamejs@1.2.1 (pure JS, in headless Chrome)",
+    "outRate": 44100,
+    "fileCount": 60,
+    "note": "每个 OGG 都有同名 MP3 副本；运行时按浏览器能力优先 OGG，不支持时用 MP3。"
+  }
+}
