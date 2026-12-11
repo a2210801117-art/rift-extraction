@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>暗影峡谷 · 搜打撤</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1220'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='%230ac8b9'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./src/style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.js",
+      "three/addons/": "./vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="overlay"></div>
+
+  <!-- 局内 HUD -->
+  <div id="hud" class="hidden">
+    <div id="rotatePrompt" role="status"><div class="rotate-device">▰<span>↻</span></div><b>请横屏游玩</b><small>旋转手机以获得完整战斗视野</small></div>
+    <div id="vignette"></div>
+    <div id="hurtOverlay" data-on="0"></div>
+    <div id="ultFlash" aria-hidden="true"><div class="ult-wash"></div><div class="ult-rings"></div><div class="ult-title"><b id="ultHeroName"></b><span>终极技能释放</span></div></div>
+    <div id="crosshair"><i class="dot"></i><i class="hit"></i><i id="critFlash"></i></div>
+
+    <div id="topbar">
+      <div id="timer">15:00</div>
+      <div id="objective"></div>
+      <div id="goldbox">金币 <b id="raidGold">0</b> · 背包 <b id="bagCount">0/20</b> · 击杀 <b id="killCount">0</b></div>
+    </div>
+
+    <div id="killfeed"></div>
+    <div id="announce"></div>
+    <div id="raidTutorial" class="hidden" role="status" aria-live="polite"><span id="raidTutorialText"></span><button id="raidTutorialClose" type="button" aria-label="关闭新手提示">知道了</button></div>
+    <!-- 左上角：当前攻击目标的信息（血量 / buff / 面板 / 装备） -->
+    <div id="targetPanel" class="hidden" aria-live="polite">
+      <div class="tp-head">
+        <span id="tpName">目标</span>
+        <span id="tpLevel" class="tp-lv"></span>
+        <span id="tpType" class="tp-type"></span>
+      </div>
+      <div class="tp-track"><i id="tpFill"></i><b id="tpShield"></b><span id="tpHpText">0 / 0</span></div>
+      <div id="tpBuffs" class="tp-buffs"></div>
+      <div id="tpStats" class="tp-stats"></div>
+      <div id="tpGear" class="tp-gear"></div>
+    </div>
+    <!-- 倒地 · 等待队友救援 -->
+    <div id="downedBar" class="hidden">
+      <div class="downed-title" id="downedTitle">你已倒地</div>
+      <div class="downed-sub"><span id="downedTimer">30.0</span> 秒后阵亡 · <span id="downedSubNote">等待队友救援</span></div>
+      <div class="downed-gauge"><i id="downedProgress"></i></div>
+      <div class="downed-hint" id="downedHint">队友靠近并按住交互键即可救起你</div>
+    </div>
+    <!-- 作为救援方时的提示 -->
+    <div id="rescueBar" class="hidden">
+      <div class="rescue-title">救助 <span id="rescueName">队友</span></div>
+      <div class="downed-gauge"><i id="rescueProgress"></i></div>
+      <div class="downed-hint">按住交互键不放</div>
+    </div>
+    <div id="warn"></div>
+    <div id="toast"></div>
+    <div id="prompt"><div id="promptText"></div><div id="promptBar"><i></i></div></div>
+    <div id="buffs"></div>
+    <div id="teamBox"></div>
+    <div id="voiceWidget" class="hidden" aria-live="polite">
+      <button id="voiceToggle" type="button" aria-pressed="false">🎙 开启语音</button>
+      <span id="voiceState">等待队友加入</span>
+      <small>V 键开关麦克风</small>
+    </div>
+    <div id="lootpopup"></div>
+    <div id="stealthTip">隐身中</div>
+
+    <div id="bottom">
+      <div id="portrait"><span id="portraitIcon"></span></div>
+      <b id="levelBadge">1</b>
+      <div id="centerCol">
+        <div id="skillCaption"><b>战斗技能</b><span>QERT 释放 · 6 级解锁 T</span></div>
+        <div id="skills"></div>
+        <div id="bars">
+          <div class="bar hp"><i id="hpFill"></i><i id="shieldFill"></i><span id="hpText"></span></div>
+          <div class="bar mp"><i id="mpFill"></i><span id="mpText"></span></div>
+          <div class="bar xp"><i id="xpFill"></i></div>
+        </div>
+      </div>
+      <div id="rightCol">
+        <div class="slotGroup"><span>消耗品 <kbd>1–6</kbd></span><div id="quick"></div></div>
+        <div class="slotGroup"><span>装备</span><div id="equip"></div></div>
+      </div>
+    </div>
+
+    <div id="touchControls" aria-label="手机操作">
+      <div id="moveJoystick" role="application" aria-label="移动摇杆"><span class="joy-ring"></span><span class="joy-thumb"></span><small>移动</small></div>
+      <div id="touchActions">
+        <button class="touch-action touch-attack" id="touchAttack" type="button">普攻</button>
+        <div class="touch-skill-row">
+          <button class="touch-action skill-touch" data-skill-slot="q" type="button">Q</button>
+          <button class="touch-action skill-touch" data-skill-slot="w" type="button">E</button>
+          <button class="touch-action skill-touch" data-skill-slot="e" type="button">R</button>
+          <button class="touch-action skill-touch touch-ult" data-skill-slot="r" type="button">T</button>
+        </div>
+        <div class="touch-extra-row">
+          <button class="touch-action touch-flash" data-summoner-slot="summoner1" type="button">闪现 G</button>
+          <button class="touch-action touch-heal" data-summoner-slot="summoner2" type="button">治疗 F</button>
+        </div>
+        <!-- 功能键：大地图 / 先知之眼 / 回城 / 队伍语音 / 背包；键位与语音状态和桌面共用。 -->
+        <div class="touch-util-row">
+          <button class="touch-action touch-util" id="touchBigmap" type="button" aria-label="打开大地图">地图</button>
+          <button class="touch-action touch-util" id="touchOracle" type="button" aria-label="先知之眼：揭示全图">先知</button>
+          <button class="touch-action touch-util" id="touchRecall" type="button" aria-label="回城：引导 6 秒">回城</button>
+          <button class="touch-action touch-util touch-voice hidden" id="touchVoice" type="button" aria-label="开关队伍语音" aria-pressed="false">开麦</button>
+          <button class="touch-action touch-bag" id="touchBag" type="button">背包</button>
+        </div>
+        <!-- 消耗品 1–6：横屏时收进抽屉，避免 17 个按钮压住血条。
+             竖屏/平板仍常驻展开（见 touchItemRow 的默认状态）。 -->
+        <div class="touch-item-drawer">
+          <button class="touch-action ti-btn" id="touchItemToggle" type="button" aria-expanded="false" aria-controls="touchItemRow">道具 1–6</button>
+          <div class="touch-item-row" id="touchItemRow">
+            <button class="touch-action" data-item-slot="1" type="button" aria-label="使用快捷物品 1">1</button><button class="touch-action" data-item-slot="2" type="button" aria-label="使用快捷物品 2">2</button>
+            <button class="touch-action" data-item-slot="3" type="button" aria-label="使用快捷物品 3">3</button><button class="touch-action" data-item-slot="4" type="button" aria-label="使用快捷物品 4">4</button>
+            <button class="touch-action" data-item-slot="5" type="button" aria-label="使用快捷物品 5">5</button><button class="touch-action" data-item-slot="6" type="button" aria-label="使用快捷物品 6">6</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="minimapWrap">
+      <canvas id="minimap" width="220" height="220"></canvas>
+      <div id="extractList"></div>
+    </div>
+
+    <div id="backpackPanel" class="panel hidden"></div>
+    <div id="bigmap" class="hidden"><canvas id="bigmapCanvas" width="720" height="720"></canvas></div>
+    <div id="pauseMenu" class="hidden">
+      <div class="menu-box">
+        <h2>暂停</h2>
+        <p class="hint">点击「继续」重新锁定鼠标</p>
+        <button id="btnResume" class="btn primary">继续战斗</button>
+        <button id="btnAbandon" class="btn danger">放弃对局（视为阵亡）</button>
+        <div class="settings">
+          <label>鼠标灵敏度 <input id="sensRange" type="range" min="0.3" max="2.5" step="0.05" /></label>
+          <label>音量 <input id="volRange" type="range" min="0" max="1" step="0.05" /></label>
+          <label>画质
+            <select id="qualitySelect">
+              <option value="high">高（阴影 + 高分辨率）</option>
+              <option value="medium">中（阴影 + 标准分辨率）</option>
+              <option value="low">低（关闭阴影，最流畅）</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 大厅 -->
+  <div id="lobby">
+    <div class="lobby-backdrop" aria-hidden="true"></div>
+    <header>
+      <div class="logo">
+        <span class="logo-mark"><img src="/assets/ui-ai/rift-emblem.png" alt=""></span>
+        <div>
+          <h1>暗影峡谷 · 搜打撤</h1>
+          <small>进入峡谷 · 搜刮物资 · 击败虚空 · 活着撤离</small>
+        </div>
+      </div>
+      <nav id="tabs"></nav>
+      <div class="hdr-right">
+        <button id="cloudBtn" class="cloud-btn" title="云端存档">
+          <span id="cloudDot" class="cloud-dot"></span><span id="cloudLabel">云存档</span>
+        </button>
+        <div class="wallet"><span class="w-label">金币</span> <b id="lobbyGold">0</b></div>
+      </div>
+    </header>
+    <main id="lobbyMain"></main>
+    <footer>
+      <span>提示：阵亡会丢失携带的装备与背包物品，安全箱中的物品除外。</span>
+      <button id="btnReset" class="btn ghost small">重置存档</button>
+    </footer>
+  </div>
+
+  <!-- 结算 -->
+  <div id="results" class="hidden"></div>
+
+  <!-- 通用弹窗 -->
+  <div id="modal" class="hidden"></div>
+  <div id="tooltip" class="hidden"></div>
+
+  <!-- 云服务 SDK（本地化，IIFE 挂全局 WorkBuddyCloud）。必须在入口模块之前同步加载。 -->
+  <script src="./vendor/workbuddy-cloud/index.global.js"></script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

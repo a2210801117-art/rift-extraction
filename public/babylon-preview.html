@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>暗影峡谷 · Babylon 引擎迁移预览</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2307131e' d='M0 0h32v32H0z'/%3E%3Cpath fill='%2337d9ff' d='m16 3 13 13-13 13L3 16z'/%3E%3C/svg%3E" />
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070b15;color:#e6f5ff;font-family:Inter,"Microsoft YaHei",sans-serif}
+    #renderCanvas{width:100%;height:100%;display:block;touch-action:none;outline:none}
+    .hud{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 25%,rgba(2,7,17,.38) 100%)}
+    .header{position:absolute;left:28px;top:22px;display:flex;align-items:center;gap:14px}.mark{width:42px;height:42px;border:1px solid #51d9ff88;transform:rotate(45deg);display:grid;place-items:center;background:#09203399;box-shadow:0 0 24px #28caff33}.mark i{font-style:normal;transform:rotate(-45deg);font-size:22px;color:#6be4ff}.heading b{display:block;letter-spacing:.16em;font-size:13px}.heading small{color:#7d9aa8;letter-spacing:.12em;font-size:9px}
+    .engine{position:absolute;right:24px;top:24px;padding:9px 12px;border:1px solid #2cd6ff66;background:#07111acc;color:#62deff;font-size:11px;letter-spacing:.12em}
+    .hero-select{position:absolute;left:28px;top:92px;display:grid;gap:5px;pointer-events:auto;color:#83a5b4;font-size:9px;letter-spacing:.12em}
+    .hero-select select{min-width:136px;padding:8px 10px;border:1px solid #2cd6ff55;background:#071521e8;color:#d9f2fa;font-size:12px;outline:none}
+    .footer{position:absolute;left:28px;bottom:24px;color:#9db8c5;font-size:11px;letter-spacing:.08em}.footer b{color:#e3f8ff}.tip{position:absolute;right:26px;bottom:24px;color:#7397a8;font-size:10px}
+    #error{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:80vw;color:#ffc0ca;background:#260e19dd;border:1px solid #ff6184;padding:16px;display:none;white-space:pre-wrap;font-size:12px}
+    @media(max-width:700px){.header{left:16px;top:16px}.engine{right:16px;top:16px}.footer{left:16px;bottom:16px}.tip{display:none}}
+  </style>
+  <script type="importmap">
+  {"imports":{"@babylonjs/core":"/node_modules/@babylonjs/core/index.js","@babylonjs/core/":"/node_modules/@babylonjs/core/","@babylonjs/loaders":"/node_modules/@babylonjs/loaders/index.js","@babylonjs/loaders/":"/node_modules/@babylonjs/loaders/","babylonjs-gltf2interface":"/node_modules/babylonjs-gltf2interface/index.js"}}
+  </script>
+</head>
+<body>
+  <canvas id="renderCanvas" tabindex="0" aria-label="Babylon.js 3D 场景"></canvas>
+  <div class="hud" aria-hidden="true">
+    <div class="header"><div class="mark"><i>◆</i></div><div class="heading"><b>暗影峡谷 / 2070</b><small>CYBERNETIC FRONTIER</small></div></div>
+    <div class="engine" id="engineLabel">BABYLON · INITIALIZING</div>
+    <div class="footer"><b>Babylon 英雄美术检视</b>　高模雕塑 · 动态骨骼 · 2070 夜景</div>
+    <label class="hero-select">英雄模型
+      <select id="heroSelect" aria-label="选择英雄模型">
+        <option value="garen">盖伦</option><option value="teemo">提莫</option><option value="lux">拉克丝</option>
+        <option value="ezreal">伊泽瑞尔</option><option value="ashe">艾希</option><option value="pyke">派克</option>
+        <option value="jinx">金克丝</option><option value="ahri">阿狸</option><option value="annie">安妮</option><option value="leona">蕾欧娜</option>
+      </select>
+    </label>
+    <div class="tip">拖动旋转 · 滚轮缩放</div>
+  </div>
+  <div id="error" role="alert"></div>
+  <script type="module" src="./src/babylon-preview.js"></script>
+  <script type="module">
+    const select = document.getElementById('heroSelect');
+    select.value = new URLSearchParams(location.search).get('hero') || 'garen';
+    select.addEventListener('change', () => {
+      const url = new URL(location.href); url.searchParams.set('hero', select.value); location.href = url.href;
+    });
+  </script>
+</body>
+</html>

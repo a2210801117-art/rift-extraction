@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8"><title>地图彩蛋点位与掉落表 · 暗影峡谷</title>
+<style>
+ body{background:#0d1117;color:#e6edf3;font:14px/1.6 -apple-system,"Segoe UI",sans-serif;margin:0;padding:20px}
+ h1{font-size:20px;margin:0 0 2px} .lead{color:#8b949e;font-size:12px;margin:0 0 16px}
+ .wrap{display:grid;grid-template-columns:760px 1fr;gap:18px;align-items:start}
+ .map{background:#10161d;border:1px solid #30363d;border-radius:8px;padding:8px}
+ svg{display:block;background:#0a0f14;border-radius:4px}
+ .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:#8b949e;margin-top:8px}
+ .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}
+ table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+ th{text-align:left;color:#8b949e;font-weight:500;border-bottom:1px solid #30363d;padding:4px 6px}
+ td{padding:3px 6px;border-bottom:1px solid #1b2027}
+ .dim{color:#6e7681} .tag{font-size:10px;padding:1px 5px;border-radius:8px;margin-left:4px}
+ .tag.boss{background:#5a1f1f;color:#ff9b8f} .tag.elite{background:#3a2050;color:#c9a0ff} .tag.buff{background:#513a12;color:#ffd07a}
+ .card{background:#10161d;border:1px solid #30363d;border-radius:8px;padding:12px 14px;margin-bottom:12px}
+ h3{font-size:14px;margin:0 0 4px} h3 small{color:#8b949e;font-weight:400;font-size:11px}
+</style>
+<h1>地图彩蛋点位与掉落表</h1>
+<p class="lead">数据直接从运行中的 <code>mapInfo</code> 与 <code>data.js</code> 导出，改地图/掉落表后重跑 <code>node scripts/map-eggs.mjs</code> 即可同步。生成时间 2026-12-05T08:05:19.839Z</p>
+<div class="wrap">
+ <div>
+  <div class="map">
+   <svg width="760" height="760" viewBox="0 0 760 760">
+     <rect width="760" height="760" fill="#0a0f14"/>
+     <line x1="0" y1="0" x2="0" y2="760" stroke="#16202b"/><line x1="95" y1="0" x2="95" y2="760" stroke="#16202b"/><line x1="190" y1="0" x2="190" y2="760" stroke="#16202b"/><line x1="285" y1="0" x2="285" y2="760" stroke="#16202b"/><line x1="380" y1="0" x2="380" y2="760" stroke="#16202b"/><line x1="475" y1="0" x2="475" y2="760" stroke="#16202b"/><line x1="570" y1="0" x2="570" y2="760" stroke="#16202b"/><line x1="665" y1="0" x2="665" y2="760" stroke="#16202b"/><line x1="760" y1="0" x2="760" y2="760" stroke="#16202b"/>
+     <line x1="0" y1="0" x2="760" y2="0" stroke="#16202b"/><line x1="0" y1="95" x2="760" y2="95" stroke="#16202b"/><line x1="0" y1="190" x2="760" y2="190" stroke="#16202b"/><line x1="0" y1="285" x2="760" y2="285" stroke="#16202b"/><line x1="0" y1="380" x2="760" y2="380" stroke="#16202b"/><line x1="0" y1="475" x2="760" y2="475" stroke="#16202b"/><line x1="0" y1="570" x2="760" y2="570" stroke="#16202b"/><line x1="0" y1="665" x2="760" y2="665" stroke="#16202b"/><line x1="0" y1="760" x2="760" y2="760" stroke="#16202b"/>
+     <circle cx="190.0" cy="146.6" r="9" fill="#ff5a4a" fill-opacity=".85"><title>纳什男爵 · baron</title></circle><circle cx="570.0" cy="613.4" r="9" fill="#ff5a4a" fill-opacity=".85"><title>元素亚龙 · baron</title></circle><circle cx="165.5" cy="428.9" r="7" fill="#c066ff" fill-opacity=".85"><title>苍蓝雕纹魔像 · void</title></circle><circle cx="594.5" cy="331.1" r="7" fill="#c066ff" fill-opacity=".85"><title>苍蓝雕纹魔像 · void</title></circle><circle cx="337.1" cy="602.6" r="7" fill="#c066ff" fill-opacity=".85"><title>熔渣巨像 · void</title></circle><circle cx="422.9" cy="157.4" r="7" fill="#c066ff" fill-opacity=".85"><title>熔渣巨像 · void</title></circle><circle cx="239.0" cy="689.4" r="4.5" fill="#6fd3ff" fill-opacity=".85"><title>魔沼蛙 · supply</title></circle><circle cx="521.0" cy="70.6" r="4.5" fill="#6fd3ff" fill-opacity=".85"><title>魔沼蛙 · supply</title></circle><circle cx="435.2" cy="711.1" r="4.5" fill="#6fd3ff" fill-opacity=".85"><title>石甲虫 ×2 · supply</title></circle><circle cx="324.8" cy="48.9" r="4.5" fill="#6fd3ff" fill-opacity=".85"><title>石甲虫 ×2 · supply</title></circle><circle cx="55.2" cy="320.3" r="4.5" fill="#6fd3ff" fill-opacity=".85"><title>暗影狼 ×3 · supply</title></circle><circle cx="704.8" cy="439.7" r="4.5" fill="#6fd3ff" fill-opacity=".85"><title>暗影狼 ×3 · supply</title></circle><circle cx="312.6" cy="494.0" r="4.5" fill="#6fd3ff" fill-opacity=".85"><title>锋喙鸟 ×3 · supply</title></circle><circle cx="447.4" cy="266.0" r="4.5" fill="#6fd3ff" fill-opacity=".85"><title>锋喙鸟 ×3 · supply</title></circle><circle cx="288.1" cy="298.6" r="4.5" fill="#6fd3ff" fill-opacity=".85"><title>河道蟹 · supply</title></circle><circle cx="484.2" cy="472.3" r="4.5" fill="#6fd3ff" fill-opacity=".85"><title>河道蟹 · supply</title></circle><circle cx="422.9" cy="157.4" r="5" fill="#b06bff" fill-opacity=".7" stroke="#fff" stroke-width="1"><title>虚空·惩戒之箭</title></circle><circle cx="435.2" cy="711.1" r="5" fill="#b06bff" fill-opacity=".7" stroke="#fff" stroke-width="1"><title>虚空·黑暗之女</title></circle><circle cx="594.5" cy="331.1" r="5" fill="#b06bff" fill-opacity=".7" stroke="#fff" stroke-width="1"><title>虚空·刀锋意志</title></circle><circle cx="521.0" cy="70.6" r="5" fill="#b06bff" fill-opacity=".7" stroke="#fff" stroke-width="1"><title>虚空·沙漠死神</title></circle><circle cx="55.2" cy="320.3" r="5" fill="#b06bff" fill-opacity=".7" stroke="#fff" stroke-width="1"><title>虚空·惩戒之箭</title></circle><circle cx="312.6" cy="494.0" r="5" fill="#b06bff" fill-opacity=".7" stroke="#fff" stroke-width="1"><title>虚空·黑暗之女</title></circle><circle cx="704.8" cy="439.7" r="5" fill="#b06bff" fill-opacity=".7" stroke="#fff" stroke-width="1"><title>虚空·惩戒之箭</title></circle><circle cx="239.0" cy="689.4" r="5" fill="#b06bff" fill-opacity=".7" stroke="#fff" stroke-width="1"><title>虚空·刀锋意志</title></circle><rect x="36.9" y="716" width="12" height="12" fill="#39d98a"><title>撤离点 blueFountain</title></rect><rect x="711.1" y="32" width="12" height="12" fill="#39d98a"><title>撤离点 enemyFountain</title></rect>
+   </svg>
+   <div class="legend">
+     <span><i style="background:#ff5a4a"></i>首领（男爵/小龙）</span>
+     <span><i style="background:#c066ff"></i>精英 / 虚空英雄</span>
+     <span><i style="background:#ffb43c"></i>Buff 野怪</span>
+     <span><i style="background:#6fd3ff"></i>普通野怪</span>
+     <span><i style="background:#39d98a;border-radius:2px"></i>撤离点</span>
+   </div>
+  </div>
+  <div class="card"><h3>营地一览</h3>
+   <table><tr><th>单位</th><th>数量</th><th>HP</th><th>Dmg</th><th>XP</th><th>掉落容器</th><th>坐标</th></tr><tr>
+  <td><b>纳什男爵</b> <span class="tag boss">首领</span></td>
+  <td>1</td><td>16000</td><td>150</td><td>1500</td>
+  <td>男爵宝库</td>
+  <td class="dim">-62, -86</td></tr><tr>
+  <td><b>元素亚龙</b> <span class="tag boss">首领</span></td>
+  <td>1</td><td>7500</td><td>120</td><td>800</td>
+  <td>男爵宝库</td>
+  <td class="dim">62, 86</td></tr><tr>
+  <td><b>苍蓝雕纹魔像</b> <span class="tag elite">精英</span></td>
+  <td>1</td><td>1900</td><td>55</td><td>170</td>
+  <td>虚空秘匣</td>
+  <td class="dim">-70, 18</td></tr><tr>
+  <td><b>苍蓝雕纹魔像</b> <span class="tag elite">精英</span></td>
+  <td>1</td><td>1900</td><td>55</td><td>170</td>
+  <td>虚空秘匣</td>
+  <td class="dim">70, -18</td></tr><tr>
+  <td><b>熔渣巨像</b> <span class="tag elite">精英</span></td>
+  <td>1</td><td>1900</td><td>60</td><td>170</td>
+  <td>虚空秘匣</td>
+  <td class="dim">-14, 82</td></tr><tr>
+  <td><b>熔渣巨像</b> <span class="tag elite">精英</span></td>
+  <td>1</td><td>1900</td><td>60</td><td>170</td>
+  <td>虚空秘匣</td>
+  <td class="dim">14, -82</td></tr><tr>
+  <td><b>魔沼蛙</b></td>
+  <td>1</td><td>820</td><td>34</td><td>75</td>
+  <td>补给箱</td>
+  <td class="dim">-46, 114</td></tr><tr>
+  <td><b>魔沼蛙</b></td>
+  <td>1</td><td>820</td><td>34</td><td>75</td>
+  <td>补给箱</td>
+  <td class="dim">46, -114</td></tr><tr>
+  <td><b>石甲虫</b></td>
+  <td>2</td><td>1000</td><td>40</td><td>90</td>
+  <td>补给箱</td>
+  <td class="dim">18, 122</td></tr><tr>
+  <td><b>石甲虫</b></td>
+  <td>2</td><td>1000</td><td>40</td><td>90</td>
+  <td>补给箱</td>
+  <td class="dim">-18, -122</td></tr><tr>
+  <td><b>暗影狼</b></td>
+  <td>3</td><td>420</td><td>16</td><td>40</td>
+  <td>补给箱</td>
+  <td class="dim">-106, -22</td></tr><tr>
+  <td><b>暗影狼</b></td>
+  <td>3</td><td>420</td><td>16</td><td>40</td>
+  <td>补给箱</td>
+  <td class="dim">106, 22</td></tr><tr>
+  <td><b>锋喙鸟</b></td>
+  <td>3</td><td>300</td><td>13</td><td>30</td>
+  <td>补给箱</td>
+  <td class="dim">-22, 42</td></tr><tr>
+  <td><b>锋喙鸟</b></td>
+  <td>3</td><td>300</td><td>13</td><td>30</td>
+  <td>补给箱</td>
+  <td class="dim">22, -42</td></tr><tr>
+  <td><b>河道蟹</b></td>
+  <td>1</td><td>650</td><td>0</td><td>60</td>
+  <td>补给箱</td>
+  <td class="dim">-30, -30</td></tr><tr>
+  <td><b>河道蟹</b></td>
+  <td>1</td><td>650</td><td>0</td><td>60</td>
+  <td>补给箱</td>
+  <td class="dim">34, 34</td></tr></table>
+  </div>
+ </div>
+ <div><section class="card"><h3>男爵宝库 <small>抽 4–5 件 · 金币 600–1200 · 权重合计 138.60000000000002</small></h3>
+  <table><tr><th>物品</th><th>稀有度</th><th>数量</th><th>权重</th><th>概率</th></tr>
+  <tr><td>男爵之血</td><td>epic</td><td>1–2</td><td>14</td><td>10.1%</td></tr><tr><td>虚空之眼</td><td>epic</td><td>1–2</td><td>12</td><td>8.7%</td></tr><tr><td>虚空晶石</td><td>rare</td><td>2–3</td><td>12</td><td>8.7%</td></tr><tr><td>海克斯水晶</td><td>rare</td><td>2–3</td><td>12</td><td>8.7%</td></tr><tr><td>纳什男爵之牙</td><td>legendary</td><td>1–1</td><td>10</td><td>7.2%</td></tr><tr><td>冠军奖杯碎片</td><td>legendary</td><td>1–1</td><td>10</td><td>7.2%</td></tr><tr><td>皮肤碎片</td><td>epic</td><td>1–1</td><td>10</td><td>7.2%</td></tr><tr><td>传送门钥匙</td><td>epic</td><td>1–1</td><td>8</td><td>5.8%</td></tr><tr><td>无尽之刃</td><td>legendary</td><td>1–1</td><td>6</td><td>4.3%</td></tr><tr><td>三相之力</td><td>legendary</td><td>1–1</td><td>6</td><td>4.3%</td></tr><tr><td>灭世者的死亡之帽</td><td>legendary</td><td>1–1</td><td>6</td><td>4.3%</td></tr><tr><td>守护天使</td><td>legendary</td><td>1–1</td><td>6</td><td>4.3%</td></tr><tr><td>中娅沙漏</td><td>epic</td><td>1–1</td><td>5</td><td>3.6%</td></tr><tr><td>卢登的伙伴</td><td>epic</td><td>1–1</td><td>5</td><td>3.6%</td></tr><tr><td>虚空之杖</td><td>epic</td><td>1–1</td><td>5</td><td>3.6%</td></tr><tr><td>狂徒铠甲</td><td>epic</td><td>1–1</td><td>5</td><td>3.6%</td></tr><tr><td>夜之锋刃</td><td>epic</td><td>1–1</td><td>5</td><td>3.6%</td></tr><tr><td>大红 · 世界裂隙</td><td>mythic</td><td>1–1</td><td>0.8</td><td>0.6%</td></tr><tr><td>大红 · 裂隙之心</td><td>mythic</td><td>1–1</td><td>0.8</td><td>0.6%</td></tr>
+  </table></section><section class="card"><h3>虚空秘匣 <small>抽 2–3 件 · 金币 150–400 · 权重合计 167</small></h3>
+  <table><tr><th>物品</th><th>稀有度</th><th>数量</th><th>权重</th><th>概率</th></tr>
+  <tr><td>虚空晶石</td><td>rare</td><td>1–2</td><td>20</td><td>12%</td></tr><tr><td>海克斯水晶</td><td>rare</td><td>1–2</td><td>18</td><td>10.8%</td></tr><tr><td>虚空之眼</td><td>epic</td><td>1–1</td><td>12</td><td>7.2%</td></tr><tr><td>英雄碎片</td><td>rare</td><td>1–1</td><td>12</td><td>7.2%</td></tr><tr><td>皮肤碎片</td><td>epic</td><td>1–1</td><td>9</td><td>5.4%</td></tr><tr><td>限定表情</td><td>epic</td><td>1–1</td><td>8</td><td>4.8%</td></tr><tr><td>传送门钥匙</td><td>epic</td><td>1–1</td><td>8</td><td>4.8%</td></tr><tr><td>回城卷轴</td><td>rare</td><td>1–1</td><td>6</td><td>3.6%</td></tr><tr><td>卢登的伙伴</td><td>epic</td><td>1–1</td><td>5</td><td>3%</td></tr><tr><td>中娅沙漏</td><td>epic</td><td>1–1</td><td>5</td><td>3%</td></tr><tr><td>虚空之杖</td><td>epic</td><td>1–1</td><td>5</td><td>3%</td></tr><tr><td>巫妖之祸</td><td>epic</td><td>1–1</td><td>5</td><td>3%</td></tr><tr><td>破败王者之刃</td><td>epic</td><td>1–1</td><td>5</td><td>3%</td></tr><tr><td>饮血剑</td><td>epic</td><td>1–1</td><td>5</td><td>3%</td></tr><tr><td>收集者</td><td>epic</td><td>1–1</td><td>5</td><td>3%</td></tr><tr><td>夜之锋刃</td><td>epic</td><td>1–1</td><td>5</td><td>3%</td></tr><tr><td>无尽之刃</td><td>legendary</td><td>1–1</td><td>4</td><td>2.4%</td></tr><tr><td>三相之力</td><td>legendary</td><td>1–1</td><td>4</td><td>2.4%</td></tr><tr><td>灭世者的死亡之帽</td><td>legendary</td><td>1–1</td><td>4</td><td>2.4%</td></tr><tr><td>守护天使</td><td>legendary</td><td>1–1</td><td>4</td><td>2.4%</td></tr><tr><td>狂徒铠甲</td><td>epic</td><td>1–1</td><td>4</td><td>2.4%</td></tr><tr><td>兰顿之兆</td><td>epic</td><td>1–1</td><td>4</td><td>2.4%</td></tr><tr><td>日炎圣盾</td><td>epic</td><td>1–1</td><td>4</td><td>2.4%</td></tr><tr><td>无限法球</td><td>epic</td><td>1–1</td><td>4</td><td>2.4%</td></tr><tr><td>冠军奖杯碎片</td><td>legendary</td><td>1–1</td><td>2</td><td>1.2%</td></tr>
+  </table></section><section class="card"><h3>装备箱 <small>抽 1–3 件 · 金币 40–150 · 权重合计 217.79999999999995</small></h3>
+  <table><tr><th>物品</th><th>稀有度</th><th>数量</th><th>权重</th><th>概率</th></tr>
+  <tr><td>岚切</td><td>rare</td><td>1–1</td><td>8</td><td>3.7%</td></tr><tr><td>疾射火炮</td><td>rare</td><td>1–1</td><td>8</td><td>3.7%</td></tr><tr><td>大天使之杖</td><td>rare</td><td>1–1</td><td>8</td><td>3.7%</td></tr><tr><td>星界驱驰</td><td>rare</td><td>1–1</td><td>8</td><td>3.7%</td></tr><tr><td>钢铁烈阳之匣</td><td>rare</td><td>1–1</td><td>8</td><td>3.7%</td></tr><tr><td>振奋之力</td><td>rare</td><td>1–1</td><td>8</td><td>3.7%</td></tr><tr><td>水银饰带</td><td>rare</td><td>1–1</td><td>8</td><td>3.7%</td></tr><tr><td>狂战士胫甲</td><td>uncommon</td><td>1–1</td><td>5</td><td>2.3%</td></tr><tr><td>法师之靴</td><td>uncommon</td><td>1–1</td><td>5</td><td>2.3%</td></tr><tr><td>铁板靴</td><td>uncommon</td><td>1–1</td><td>5</td><td>2.3%</td></tr><tr><td>水银之靴</td><td>uncommon</td><td>1–1</td><td>5</td><td>2.3%</td></tr><tr><td>幽梦之灵</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>赛瑞尔达的怨恨</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>多米尼克领主的致意</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>玛莫提乌斯之噬</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>死亡之舞</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>冰霜之锤</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>星蚀</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>神圣分离者</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>鬼索的狂暴之刃</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>纳什之牙</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>卢登的伙伴</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>虚空之杖</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>中娅沙漏</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>莫雷洛秘典</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>瑞莱的冰晶节杖</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>时光之杖</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>巫妖之祸</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>兰德里的折磨</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>兰顿之兆</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>荆棘之甲</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>日炎圣盾</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>振奋盔甲</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>斯特拉克的挑战护手</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>狂徒铠甲</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>亡者的板甲</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>冰霜之心</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>深渊面具</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>夜之锋刃</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>女妖面纱</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>收集者</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>黑色切割者</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>幻影之舞</td><td>epic</td><td>1–1</td><td>4</td><td>1.8%</td></tr><tr><td>破败王者之刃</td><td>epic</td><td>1–1</td><td>3</td><td>1.4%</td></tr><tr><td>饮血剑</td><td>epic</td><td>1–1</td><td>3</td><td>1.4%</td></tr><tr><td>无限法球</td><td>epic</td><td>1–1</td><td>3</td><td>1.4%</td></tr><tr><td>无尽之刃</td><td>legendary</td><td>1–1</td><td>1.2</td><td>0.6%</td></tr><tr><td>三相之力</td><td>legendary</td><td>1–1</td><td>1.2</td><td>0.6%</td></tr><tr><td>灭世者的死亡之帽</td><td>legendary</td><td>1–1</td><td>1.2</td><td>0.6%</td></tr><tr><td>守护天使</td><td>legendary</td><td>1–1</td><td>1.2</td><td>0.6%</td></tr>
+  </table></section><section class="card"><h3>补给箱 <small>抽 2–4 件 · 金币 20–90 · 权重合计 133</small></h3>
+  <table><tr><th>物品</th><th>稀有度</th><th>数量</th><th>权重</th><th>概率</th></tr>
+  <tr><td>生命药水</td><td>common</td><td>1–2</td><td>22</td><td>16.5%</td></tr><tr><td>精粹碎片</td><td>common</td><td>1–3</td><td>16</td><td>12%</td></tr><tr><td>符文碎片</td><td>common</td><td>1–2</td><td>12</td><td>9%</td></tr><tr><td>魔法粉尘</td><td>common</td><td>1–2</td><td>12</td><td>9%</td></tr><tr><td>蓝色精粹</td><td>uncommon</td><td>1–2</td><td>9</td><td>6.8%</td></tr><tr><td>清醒药剂</td><td>common</td><td>1–1</td><td>8</td><td>6%</td></tr><tr><td>远古硬币</td><td>uncommon</td><td>1–1</td><td>7</td><td>5.3%</td></tr><tr><td>召唤师徽章</td><td>uncommon</td><td>1–1</td><td>5</td><td>3.8%</td></tr><tr><td>长剑</td><td>common</td><td>1–1</td><td>5</td><td>3.8%</td></tr><tr><td>增幅典籍</td><td>common</td><td>1–1</td><td>5</td><td>3.8%</td></tr><tr><td>侦查图腾</td><td>uncommon</td><td>1–1</td><td>5</td><td>3.8%</td></tr><tr><td>布甲</td><td>common</td><td>1–1</td><td>4</td><td>3%</td></tr><tr><td>负极斗篷</td><td>common</td><td>1–1</td><td>4</td><td>3%</td></tr><tr><td>红水晶</td><td>common</td><td>1–1</td><td>4</td><td>3%</td></tr><tr><td>钢铁合剂</td><td>uncommon</td><td>1–1</td><td>3</td><td>2.3%</td></tr><tr><td>愤怒合剂</td><td>uncommon</td><td>1–1</td><td>3</td><td>2.3%</td></tr><tr><td>巫术合剂</td><td>uncommon</td><td>1–1</td><td>3</td><td>2.3%</td></tr><tr><td>狂战士胫甲</td><td>uncommon</td><td>1–1</td><td>2</td><td>1.5%</td></tr><tr><td>铁板靴</td><td>uncommon</td><td>1–1</td><td>2</td><td>1.5%</td></tr><tr><td>法师之靴</td><td>uncommon</td><td>1–1</td><td>2</td><td>1.5%</td></tr>
+  </table></section><section class="card"><h3>虚空英雄掉落 <small>抽 2–3 件 · 金币 120–320 · 权重合计 255</small></h3>
+  <table><tr><th>物品</th><th>稀有度</th><th>数量</th><th>权重</th><th>概率</th></tr>
+  <tr><td>虚空晶石</td><td>rare</td><td>1–2</td><td>16</td><td>6.3%</td></tr><tr><td>英雄碎片</td><td>rare</td><td>1–1</td><td>12</td><td>4.7%</td></tr><tr><td>海克斯水晶</td><td>rare</td><td>1–2</td><td>12</td><td>4.7%</td></tr><tr><td>虚空之眼</td><td>epic</td><td>1–1</td><td>8</td><td>3.1%</td></tr><tr><td>岚切</td><td>rare</td><td>1–1</td><td>6</td><td>2.4%</td></tr><tr><td>疾射火炮</td><td>rare</td><td>1–1</td><td>6</td><td>2.4%</td></tr><tr><td>大天使之杖</td><td>rare</td><td>1–1</td><td>6</td><td>2.4%</td></tr><tr><td>星界驱驰</td><td>rare</td><td>1–1</td><td>6</td><td>2.4%</td></tr><tr><td>钢铁烈阳之匣</td><td>rare</td><td>1–1</td><td>6</td><td>2.4%</td></tr><tr><td>振奋之力</td><td>rare</td><td>1–1</td><td>6</td><td>2.4%</td></tr><tr><td>水银饰带</td><td>rare</td><td>1–1</td><td>6</td><td>2.4%</td></tr><tr><td>皮肤碎片</td><td>epic</td><td>1–1</td><td>5</td><td>2%</td></tr><tr><td>限定表情</td><td>epic</td><td>1–1</td><td>5</td><td>2%</td></tr><tr><td>幽梦之灵</td><td>epic</td><td>1–1</td><td>5</td><td>2%</td></tr><tr><td>赛瑞尔达的怨恨</td><td>epic</td><td>1–1</td><td>5</td><td>2%</td></tr><tr><td>多米尼克领主的致意</td><td>epic</td><td>1–1</td><td>5</td><td>2%</td></tr><tr><td>玛莫提乌斯之噬</td><td>epic</td><td>1–1</td><td>5</td><td>2%</td></tr><tr><td>死亡之舞</td><td>epic</td><td>1–1</td><td>5</td><td>2%</td></tr><tr><td>星蚀</td><td>epic</td><td>1–1</td><td>5</td><td>2%</td></tr><tr><td>神圣分离者</td><td>epic</td><td>1–1</td><td>5</td><td>2%</td></tr><tr><td>鬼索的狂暴之刃</td><td>epic</td><td>1–1</td><td>5</td><td>2%</td></tr><tr><td>纳什之牙</td><td>epic</td><td>1–1</td><td>5</td><td>2%</td></tr><tr><td>卢登的伙伴</td><td>epic</td><td>1–1</td><td>5</td><td>2%</td></tr><tr><td>虚空之杖</td><td>epic</td><td>1–1</td><td>5</td><td>2%</td></tr><tr><td>中娅沙漏</td><td>epic</td><td>1–1</td><td>5</td><td>2%</td></tr><tr><td>莫雷洛秘典</td><td>epic</td><td>1–1</td><td>5</td><td>2%</td></tr><tr><td>瑞莱的冰晶节杖</td><td>epic</td><td>1–1</td><td>5</td><td>2%</td></tr><tr><td>时光之杖</td><td>epic</td><td>1–1</td><td>5</td><td>2%</td></tr><tr><td>巫妖之祸</td><td>epic</td><td>1–1</td><td>5</td><td>2%</td></tr><tr><td>兰德里的折磨</td><td>epic</td><td>1–1</td><td>5</td><td>2%</td></tr><tr><td>兰顿之兆</td><td>epic</td><td>1–1</td><td>5</td><td>2%</td></tr><tr><td>荆棘之甲</td><td>epic</td><td>1–1</td><td>5</td><td>2%</td></tr><tr><td>日炎圣盾</td><td>epic</td><td>1–1</td><td>5</td><td>2%</td></tr><tr><td>振奋盔甲</td><td>epic</td><td>1–1</td><td>5</td><td>2%</td></tr><tr><td>斯特拉克的挑战护手</td><td>epic</td><td>1–1</td><td>5</td><td>2%</td></tr><tr><td>狂徒铠甲</td><td>epic</td><td>1–1</td><td>5</td><td>2%</td></tr><tr><td>夜之锋刃</td><td>epic</td><td>1–1</td><td>5</td><td>2%</td></tr><tr><td>女妖面纱</td><td>epic</td><td>1–1</td><td>5</td><td>2%</td></tr><tr><td>收集者</td><td>epic</td><td>1–1</td><td>5</td><td>2%</td></tr><tr><td>黑色切割者</td><td>epic</td><td>1–1</td><td>5</td><td>2%</td></tr><tr><td>幻影之舞</td><td>epic</td><td>1–1</td><td>5</td><td>2%</td></tr><tr><td>破败王者之刃</td><td>epic</td><td>1–1</td><td>3</td><td>1.2%</td></tr><tr><td>饮血剑</td><td>epic</td><td>1–1</td><td>3</td><td>1.2%</td></tr><tr><td>无限法球</td><td>epic</td><td>1–1</td><td>3</td><td>1.2%</td></tr><tr><td>无尽之刃</td><td>legendary</td><td>1–1</td><td>1.5</td><td>0.6%</td></tr><tr><td>三相之力</td><td>legendary</td><td>1–1</td><td>1.5</td><td>0.6%</td></tr><tr><td>灭世者的死亡之帽</td><td>legendary</td><td>1–1</td><td>1.5</td><td>0.6%</td></tr><tr><td>守护天使</td><td>legendary</td><td>1–1</td><td>1.5</td><td>0.6%</td></tr>
+  </table></section></div>
+</div>
+</html>

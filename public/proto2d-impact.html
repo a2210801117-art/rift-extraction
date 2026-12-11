@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="data:," />
+<title>2D 打击感验证 · DNF 命中反馈链</title>
+<style>
+  html,body{margin:0;height:100%;background:#070d19;overflow:hidden;font-family:system-ui,"Microsoft YaHei",sans-serif;color:#dfe6f2}
+  #c{display:block;width:100vw;height:100vh}
+  .panel{position:fixed;border:1px solid rgba(104,168,201,.24);border-left:2px solid #28d8e8;border-radius:6px;background:rgba(5,12,22,.82);pointer-events:none}
+  #hud{left:16px;top:14px;padding:10px 13px;min-width:280px}
+  #hud h1{font-size:15px;font-weight:650;margin:0 0 5px;color:#dbeeff}
+  #hud p{font-size:12px;margin:0 0 3px;color:#aabbd0}
+  #tier{font-weight:700}
+  #probe{font-variant-numeric:tabular-nums;color:#8fe3ff}
+  #actions{position:fixed;left:50%;top:14px;transform:translateX(-50%);display:flex;gap:8px}
+  .act{padding:8px 15px;border:1px solid rgba(90,209,236,.45);border-radius:6px;background:rgba(15,42,58,.9);color:#d9f7ff;font:600 12px system-ui,"Microsoft YaHei",sans-serif;cursor:pointer;pointer-events:auto}
+  .act:hover{background:rgba(23,77,97,.95)}
+  .act.crit{border-color:rgba(255,196,84,.6);color:#ffe0a8;background:rgba(72,48,14,.9)}
+  .act.demo{border-color:rgba(155,120,220,.5);color:#dfd0ff}
+  .act.on{outline:2px solid #fff3}
+  #controls{right:16px;top:14px;padding:9px 11px;font-size:12px;color:#c4d1df;text-align:right;line-height:1.7}
+  .float{position:fixed;pointer-events:none;font-weight:800;font-family:system-ui,"Microsoft YaHei",sans-serif;z-index:50;text-shadow:0 2px 6px #000,0 0 3px #000;transform:translate(-50%,-50%)}
+  .float.normal{font-size:26px;color:#fff4d6}
+  .float.crit{font-size:40px;color:#ffd257}
+  .float.crit small{display:block;font-size:14px;color:#ff9a3c;letter-spacing:1px}
+  @keyframes floatUp{0%{opacity:0;transform:translate(-50%,-30%) scale(.5)}18%{opacity:1;transform:translate(-50%,-90%) scale(1.15)}32%{transform:translate(-50%,-100%) scale(1)}100%{opacity:0;transform:translate(-50%,-210%) scale(.95)}}
+  @media(max-width:700px){#hud{left:8px;top:8px;padding:7px 9px;min-width:200px}#hud h1{font-size:13px}#hud p{font-size:10px}#controls{display:none}#actions{top:auto;bottom:14px;flex-wrap:wrap;justify-content:center;width:96%}.act{padding:7px 10px;font-size:11px}}
+</style>
+<script type="importmap">
+{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud" class="panel">
+  <h1>暗影峡谷 · DNF 命中反馈链 <small style="font-size:9px;color:#81a2b8">IMPACT POC</small></h1>
+  <p>上次命中 <span id="tier">—</span>　顿帧 <span id="stop">0</span>ms</p>
+  <p>目标击退 <span id="kb">0.00</span>　震屏 trauma <span id="tr">0.00</span></p>
+  <p id="probe">gameTime 与 realTime 分离 · 顿帧期间世界冻结</p>
+</div>
+<div id="actions">
+  <button class="act" id="btn-normal" type="button">普攻命中 · 55ms 顿帧</button>
+  <button class="act crit" id="btn-crit" type="button">暴击命中 · 120ms 顿帧</button>
+  <button class="act demo" id="btn-demo" type="button">▶ 循环演示</button>
+</div>
+<div id="controls" class="panel">
+  <div>顿帧/震屏 tune 继承正式版 raid.js</div>
+  <div>trauma² 多频正弦 · 非随机抖动</div>
+  <div>隔离验证 · 正式游戏未切换</div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.setClearColor(0x070d19);
+const scene=new THREE.Scene();
+const ASPECT=innerWidth/innerHeight;
+const VIEW=new URLSearchParams(location.search).has('closeup')?12:22;
+const camera=new THREE.OrthographicCamera(-VIEW*ASPECT/2,VIEW*ASPECT/2,VIEW/2,-VIEW/2,0.1,200);
+const camBase=new THREE.Vector3(8,16,20);
+scene.add(new THREE.AmbientLight(0x6a90c5,2.4));
+const key=new THREE.DirectionalLight(0x8fd8ff,1.5);key.position.set(8,20,10);scene.add(key);
+const magenta=new THREE.PointLight(0xff2d8f,26,50);magenta.position.set(-10,8,-8);scene.add(magenta);
+
+const loader=new THREE.TextureLoader();
+function tex(p){const t=loader.load(p);t.colorSpace=THREE.SRGBColorSpace;return t;}
+const tileCanvas=document.createElement('canvas');tileCanvas.width=tileCanvas.height=192;
+const tx=tileCanvas.getContext('2d');
+tx.fillStyle='#101b2c';tx.fillRect(0,0,192,192);
+tx.fillStyle='rgba(60,87,118,.13)';tx.fillRect(10,10,172,172);
+tx.strokeStyle='rgba(119,164,192,.15)';tx.lineWidth=2;tx.strokeRect(3,3,186,186);
+tx.fillStyle='rgba(34,202,220,.22)';tx.fillRect(20,20,35,2);tx.fillRect(20,20,2,22);
+tx.fillStyle='rgba(244,67,166,.20)';tx.fillRect(137,170,34,2);tx.fillRect(169,148,2,24);
+const tileTex=new THREE.CanvasTexture(tileCanvas);tileTex.colorSpace=THREE.SRGBColorSpace;tileTex.wrapS=tileTex.wrapT=THREE.RepeatWrapping;tileTex.repeat.set(12,12);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(48,48),new THREE.MeshStandardMaterial({map:tileTex,color:0x91a8bd,roughness:.82,metalness:.18}));
+floor.rotation.x=-Math.PI/2;floor.position.y=-.1;scene.add(floor);
+
+// 玩家与靶子：立绘 sprite，攻击方 source / 受击方 target。
+const player=new THREE.Sprite(new THREE.SpriteMaterial({map:tex('./assets/hero-lobby/garen.png'),transparent:true,depthWrite:false}));
+player.scale.set(4.2,6.2,1);player.position.set(-2.2,3.1,0);player.renderOrder=3;scene.add(player);
+const target=new THREE.Sprite(new THREE.SpriteMaterial({map:tex('./assets/ai-generated/concepts/red-cyber-minion-concept-v2.png'),transparent:true,depthWrite:false}));
+target.scale.set(3.0,4.9,1);target.position.set(2.2,2.45,0);target.renderOrder=3;scene.add(target);
+const targetHome=target.position.clone();
+const shadowCanvas=document.createElement('canvas');shadowCanvas.width=shadowCanvas.height=128;
+const sh=shadowCanvas.getContext('2d'),sg=sh.createRadialGradient(64,64,4,64,64,62);
+sg.addColorStop(0,'rgba(0,0,0,.55)');sg.addColorStop(.42,'rgba(0,0,0,.25)');sg.addColorStop(1,'rgba(0,0,0,0)');
+sh.fillStyle=sg;sh.fillRect(0,0,128,128);
+const shadowTex=new THREE.CanvasTexture(shadowCanvas);shadowTex.colorSpace=THREE.SRGBColorSpace;
+function makeShadow(){const m=new THREE.Mesh(new THREE.PlaneGeometry(2.2,1.1),new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false,toneMapped:false}));m.rotation.x=-Math.PI/2;m.position.y=.01;m.renderOrder=1;scene.add(m);return m;}
+const pShadow=makeShadow(),tShadow=makeShadow();pShadow.position.set(player.position.x,0,player.position.z);tShadow.position.set(target.position.x,0,target.position.z);
+
+// 挥砍弧光
+const slashCanvas=document.createElement('canvas');slashCanvas.width=slashCanvas.height=256;
+const sc=slashCanvas.getContext('2d');
+sc.strokeStyle='rgba(200,245,255,.95)';sc.lineWidth=13;sc.lineCap='round';
+sc.beginPath();sc.arc(128,150,96,-2.5,-.6);sc.stroke();
+sc.strokeStyle='rgba(90,220,255,.5)';sc.lineWidth=26;
+sc.beginPath();sc.arc(128,150,96,-2.4,-.7);sc.stroke();
+const slash=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(slashCanvas),transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));
+slash.scale.set(8,8,1);slash.renderOrder=6;scene.add(slash);
+
+// 打击火花：程序化星芒，命中点爆现快速消失。
+const sparkCanvas=document.createElement('canvas');sparkCanvas.width=sparkCanvas.height=256;
+const sp=sparkCanvas.getContext('2d');sp.translate(128,128);
+sp.strokeStyle='rgba(255,245,210,.98)';sp.lineWidth=8;sp.lineCap='round';
+for(let i=0;i<8;i++){const a=i*Math.PI/4;sp.beginPath();sp.moveTo(Math.cos(a)*24,Math.sin(a)*24);sp.lineTo(Math.cos(a)*(i%2?96:126),Math.sin(a)*(i%2?96:126));sp.stroke();}
+sp.fillStyle='rgba(255,255,255,.98)';sp.beginPath();sp.arc(0,0,26,0,Math.PI*2);sp.fill();
+const spark=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(sparkCanvas),transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));
+spark.scale.set(3.2,3.2,1);spark.renderOrder=8;scene.add(spark);
+
+// AI 4×4 爆点：暴击档才播放，复用现有 Jinx R 图集。
+const atlasTex=tex('./assets/ai-generated/vfx/jinx-r-rocket-impact-4x4.png');atlasTex.repeat.set(.25,.25);
+const atlasMat=new THREE.MeshBasicMaterial({map:atlasTex,transparent:true,opacity:0,alphaTest:.16,depthWrite:false,side:THREE.DoubleSide,toneMapped:false,blending:THREE.AdditiveBlending});
+const atlas=new THREE.Mesh(new THREE.PlaneGeometry(6,6),atlasMat);atlas.rotation.x=-Math.PI/2;atlas.renderOrder=7;scene.add(atlas);
+
+// ===== 命中反馈链状态（tune 继承 public/src/raid.js feel()）=====
+// normal: shake 0.4 + hitstop 0.055s ；crit: shake 0.8 + hitstop 0.12s；cap 0.15s
+const TUNE={normal:{shake:0.4,stop:0.055,kb:0.85,dmg:120},crit:{shake:0.8,stop:0.12,kb:1.55,dmg:420}};
+const SHAKE_MAX=0.62; // 世界单位；VIEW=12 特写约占宽 5%，重击档可读又不至于晕
+let state='idle',stateT=0,stateDur=0;
+let lastTier=null,stopT=0,trauma=0,knock=0,knockVel=0,hitFired=false,flashT=0,sparkT=0,atlasT=-1;
+let gameTime=0,realTime=0;
+const history=[]; // 探针：记录 realTime / gameTime / stopT，证明顿帧窗口真实存在
+
+function floatText(text,tier){
+  const v=new THREE.Vector3(target.position.x,target.position.y+2.4,target.position.z).project(camera);
+  const el=document.createElement('div');
+  el.className='float '+tier;
+  el.style.left=((v.x*.5+.5)*innerWidth)+'px';
+  el.style.top=((-v.y*.5+.5)*innerHeight)+'px';
+  el.style.animation='floatUp .9s ease-out forwards';
+  el.innerHTML=tier==='crit'?`${text}<small>暴击</small>`:text;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),950);
+}
+
+function hit(tier){
+  if(state==='attack')return;
+  lastTier=tier;
+  const t=TUNE[tier];
+  stopT=Math.max(stopT,Math.min(0.15,t.stop));
+  trauma=Math.min(1,trauma+t.shake);
+  knockVel=t.kb;
+  flashT=0.12;sparkT=0.16;
+  if(tier==='crit')atlasT=0;
+  document.getElementById('tier').textContent=tier==='crit'?'暴击 · 大档':'普攻 · 中档';
+  document.getElementById('tier').style.color=tier==='crit'?'#ffd257':'#fff4d6';
+  // 飘字/火花在命中瞬间立刻弹，不等攻击动作相位——顿帧冻结 dt 会让相位判定永远到不了
+  onHitFrame();
+  trigger('attack',0.42);
+  hitFired=true;
+}
+function trigger(s,dur){state=s;stateT=0;stateDur=dur;}
+function onHitFrame(){
+  hitFired=true;
+  const tier=lastTier||'normal',t=TUNE[tier];
+  spark.position.set(target.position.x,target.position.y*.8,target.position.z+.3);
+  atlas.position.set(target.position.x,.14,target.position.z);
+  floatText(String(t.dmg),tier);
+}
+
+document.getElementById('btn-normal').addEventListener('click',()=>hit('normal'));
+document.getElementById('btn-crit').addEventListener('click',()=>hit('crit'));
+let demo=false,demoIdx=0,demoT=0;
+const demoBtn=document.getElementById('btn-demo');
+demoBtn.addEventListener('click',()=>{
+  demo=!demo;demoBtn.classList.toggle('on',demo);
+  demoBtn.textContent=demo?'■ 停止演示':'▶ 循环演示';
+  demoT=0;demoIdx=0;
+});
+addEventListener('keydown',e=>{if(e.key==='j')hit('normal');if(e.key==='k')hit('crit');});
+
+function animate(rdt){
+  const realDt=rdt;
+  const stopped=stopT>0;
+  if(stopped)stopT=Math.max(0,stopT-realDt);
+  const dt=stopped?0:realDt; // 顿帧冻结游戏时间：动作、击退都不推进
+  gameTime+=dt;
+  trauma=Math.max(0,trauma-realDt*1.6); // 震屏按真实时间衰减，顿帧期间仍在抖
+  flashT=Math.max(0,flashT-realDt);
+  sparkT=Math.max(0,sparkT-realDt);
+
+  if(state==='attack'){
+    stateT+=dt;
+    const p=stateDur?Math.min(1,stateT/stateDur):1;
+    const lunge=Math.sin(Math.min(1,p/.42)*Math.PI)*.7;
+    player.position.x=-2.2+lunge;
+    slash.position.set(player.position.x+1.5,3.2,.3);
+    slash.material.opacity=Math.sin(Math.min(1,p/.6)*Math.PI)*.9;
+    if(stateT>=stateDur){trigger('idle',0);slash.material.opacity=0;player.position.x=-2.2;}
+  }
+
+  // 击退与回弹：顿帧结束后才播放，形成「打中→定住→击飞」三段节奏
+  if(knockVel!==0||knock!==0){
+    knock+=knockVel*dt;
+    knockVel-=knockVel*Math.min(1,dt*9);
+    knock-=knock*Math.min(1,dt*4.5);
+    if(Math.abs(knock)<.005&&Math.abs(knockVel)<.02){knock=0;knockVel=0;}
+  }
+  target.position.x=targetHome.x+knock;
+  target.position.y=targetHome.y+Math.sin(Math.min(1,Math.abs(knock)/1.4)*Math.PI)*.5;
+  target.material.rotation=-knock*.12;
+  tShadow.position.x=target.position.x;
+  pShadow.position.x=player.position.x;
+  tShadow.material.opacity=1-Math.min(.55,Math.abs(knock)*.3);
+
+  const flash=flashT>0?1+flashT*3.2:1;
+  target.material.color.setRGB(flash,flash*(flashT>0?.94:1),flash*(flashT>0?.86:1));
+  spark.material.opacity=sparkT>0?Math.min(1,sparkT/.16):0;
+  spark.scale.setScalar(3.2*(1+(0.16-sparkT)*3));
+
+  if(atlasT>=0){
+    atlasT+=realDt;
+    const fp=Math.min(1,atlasT/.8),fr=Math.min(15,Math.floor(fp*16));
+    atlasTex.offset.set((fr%4)/4,1-(Math.floor(fr/4)+1)/4);
+    atlasMat.opacity=fp>.9?(1-fp)/.1:1;
+    if(fp>=1){atlasT=-1;atlasMat.opacity=0;}
+  }
+
+  if(demo){
+    demoT+=realDt;
+    if(state==='idle'&&demoT>1.15){demoT=0;demoIdx=(demoIdx+1)%2;hit(demoIdx===0?'normal':'crit');}
+  }
+
+  // trauma² 多频正弦：确定性、可复现，不是逐帧随机抖（随机抖廉价）
+  const s=trauma*trauma;
+  const ox=s*SHAKE_MAX*(Math.sin(realTime*47)*.6+Math.sin(realTime*83)*.4);
+  const oy=s*SHAKE_MAX*.5*(Math.sin(realTime*53)*.6+Math.sin(realTime*97)*.4);
+  camera.position.set(camBase.x+ox,camBase.y+oy,camBase.z+ox*.5);
+  camera.lookAt(2,0,0);
+
+  document.getElementById('stop').textContent=Math.round(stopT*1000);
+  document.getElementById('kb').textContent=knock.toFixed(2);
+  document.getElementById('tr').textContent=trauma.toFixed(2);
+  document.getElementById('probe').textContent=`gameTime ${gameTime.toFixed(2)}s · realTime ${realTime.toFixed(2)}s · ${stopped?'世界冻结':'世界运行'}`;
+
+  history.push({r:+realTime.toFixed(3),g:+gameTime.toFixed(3),s:+stopT.toFixed(3)});
+  if(history.length>200)history.shift();
+}
+
+const clock=new THREE.Clock();
+function loop(){
+  const realDt=Math.min(clock.getDelta(),.05);
+  realTime+=realDt;
+  animate(realDt);
+  renderer.render(scene,camera);
+  requestAnimationFrame(loop);
+}
+addEventListener('resize',()=>{
+  const a=innerWidth/innerHeight;
+  camera.left=-VIEW*a/2;camera.right=VIEW*a/2;camera.top=VIEW/2;camera.bottom=-VIEW/2;
+  camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);
+});
+camera.lookAt(2,0,0);
+loop();
+
+window.__impactProbe={
+  fire:(tier)=>hit(tier),
+  get state(){return {lastTier,stopT:+stopT.toFixed(3),trauma:+trauma.toFixed(3),knock:+knock.toFixed(3),knockVel:+knockVel.toFixed(3),flashT:+flashT.toFixed(3),sparkT:+sparkT.toFixed(3),state,gameTime:+gameTime.toFixed(3),realTime:+realTime.toFixed(3)};},
+  get history(){return history.slice();},
+  resetHistory(){history.length=0;}
+};
+</script>
+</body>
+</html>

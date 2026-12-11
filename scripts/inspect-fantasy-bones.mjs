@@ -1,0 +1,5 @@
+import puppeteer from 'puppeteer-core';
+const b=await puppeteer.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:'new',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const p=await b.newPage();await p.goto('http://127.0.0.1:5173/',{waitUntil:'domcontentloaded'});
+const r=await p.evaluate(async()=>{const THREE=await import('three');const{GLTFLoader}=await import('/vendor/three/addons/loaders/GLTFLoader.js');const g=await new GLTFLoader().loadAsync('/assets/hero-prototypes/paladin-study.glb');g.scene.updateMatrixWorld(true);const bones=[];const meshes=[];g.scene.traverse(o=>{if(o.isBone){const v=new THREE.Vector3();o.getWorldPosition(v);bones.push([o.name,v.toArray().map(n=>+n.toFixed(3))])}if(o.isMesh)meshes.push([o.name,o.material?.name])});return{bounds:new THREE.Box3().setFromObject(g.scene).min.toArray().concat(new THREE.Box3().setFromObject(g.scene).max.toArray()),bones,meshes}});
+console.log(JSON.stringify(r,null,2));await b.close();

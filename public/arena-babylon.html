@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>暗影峡谷 · Babylon 竞技场（P0）</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2307131e' d='M0 0h32v32H0z'/%3E%3Cpath fill='%2337d9ff' d='m16 3 13 13-13 13L3 16z'/%3E%3C/svg%3E" />
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070b15;color:#e6f5ff;font-family:Inter,"Microsoft YaHei",sans-serif}
+    #renderCanvas{width:100%;height:100%;display:block;touch-action:none;outline:none}
+    .hud{position:fixed;inset:0;pointer-events:none}
+    .panel{position:absolute;top:18px;left:18px;padding:10px 13px;border:1px solid #2cd6ff44;background:#061019cc;font-size:11px;letter-spacing:.06em;line-height:1.7}
+    .panel b{color:#6be4ff;font-weight:600}
+    .panel span{color:#93b3c2}
+    .eng{position:absolute;top:18px;right:18px;padding:8px 12px;border:1px solid #2cd6ff66;background:#07111acc;color:#62deff;font-size:11px;letter-spacing:.12em}
+    .hero-select{position:absolute;top:96px;left:18px;display:grid;gap:5px;pointer-events:auto;color:#7d9eac;font-size:9px;letter-spacing:.12em}
+    .hero-select select{min-width:132px;padding:8px 10px;border:1px solid #2cd6ff55;background:#071521e8;color:#d9f2fa;font-size:12px;outline:none}
+    .qbox{position:absolute;bottom:18px;right:18px;display:flex;gap:6px;pointer-events:auto}
+    .qbox button{background:#0b1a26cc;border:1px solid #2cd6ff44;color:#9fd8ea;font-size:11px;padding:6px 10px;cursor:pointer}
+    .qbox button[data-on="1"]{background:#0e3a4ccc;border-color:#4fe0ff;color:#d9fbff}
+    .posebox{position:absolute;bottom:18px;right:190px;display:flex;gap:6px;pointer-events:auto}
+    .posebox button{background:#0b1a26cc;border:1px solid #ff3d9d66;color:#ffd4e9;font-size:11px;padding:6px 10px;cursor:pointer}
+    .posebox button:hover{background:#4a1833cc;border-color:#ff70b8}
+    .tip{position:absolute;bottom:18px;left:18px;color:#7c9aa8;font-size:11px;letter-spacing:.06em}
+    .tip b{color:#c9ecf6}
+    #error{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:80vw;color:#ffc0ca;background:#260e19dd;border:1px solid #ff6184;padding:16px;display:none;white-space:pre-wrap;font-size:12px}
+  </style>
+  <script type="importmap">
+  {"imports":{"@babylonjs/core":"/node_modules/@babylonjs/core/index.js","@babylonjs/core/":"/node_modules/@babylonjs/core/","@babylonjs/loaders":"/node_modules/@babylonjs/loaders/index.js","@babylonjs/loaders/":"/node_modules/@babylonjs/loaders/","babylonjs-gltf2interface":"/node_modules/babylonjs-gltf2interface/index.js"}}
+  </script>
+</head>
+<body>
+  <canvas id="renderCanvas" tabindex="0" aria-label="Babylon 竞技场 3D 场景"></canvas>
+  <div class="hud" aria-hidden="true">
+    <div class="panel">
+      <div><span>FPS</span> <b id="hudFps">--</b>　<span>帧耗时</span> <b id="hudMs">--</b> ms</div>
+      <div><span>活动网格</span> <b id="hudObj">--</b>　<span>三角形</span> <b id="hudTris">--</b></div>
+    </div>
+    <label class="hero-select">英雄模型检视
+      <select id="heroSelect" aria-label="选择英雄模型">
+        <option value="garen">盖伦</option><option value="teemo">提莫</option><option value="lux">拉克丝</option>
+        <option value="ezreal">伊泽瑞尔</option><option value="ashe">艾希</option><option value="pyke">派克</option>
+        <option value="jinx">金克丝</option><option value="ahri">阿狸</option><option value="annie">安妮</option><option value="leona">蕾欧娜</option>
+      </select>
+    </label>
+    <div class="eng" id="engineLabel">BABYLON · WEBGL2 · P0</div>
+    <div class="qbox">
+      <button data-q="high" data-on="1">高</button>
+      <button data-q="medium" data-on="0">中</button>
+      <button data-q="low" data-on="0">低</button>
+    </div>
+    <div class="posebox" aria-label="角色动作预览">
+      <button data-action="attack">普攻</button>
+      <button data-action="spell">施法</button>
+      <button data-action="dodge">闪避</button>
+    </div>
+    <div class="tip"><b>WASD</b> 移动　<b>Shift</b> 加速　<b>拖动</b> 转向　<b>滚轮</b> 拉远</div>
+    <div id="error" role="alert"></div>
+  </div>
+  <script type="module" src="./src/arena-babylon.js"></script>
+  <script type="module">
+    const heroSelect = document.getElementById('heroSelect');
+    heroSelect.value = new URLSearchParams(location.search).get('hero') || 'garen';
+    heroSelect.addEventListener('change', () => {
+      const url = new URL(location.href);
+      url.searchParams.set('hero', heroSelect.value);
+      location.href = url.href;
+    });
+    const btns = [...document.querySelectorAll('.qbox button')];
+    btns.forEach((b) => b.addEventListener('click', () => {
+      btns.forEach((x) => x.dataset.on = '0');
+      b.dataset.on = '1';
+      window.__arena?.setQuality(b.dataset.q);
+    }));
+    document.querySelectorAll('.posebox button').forEach((b) => b.addEventListener('click', () => {
+      window.__arena?.playHeroAction(b.dataset.action);
+    }));
+    window.addEventListener('error', (e) => {
+      const el = document.getElementById('error');
+      el.style.display = 'block';
+      el.textContent += `${e.message}\n`;
+    });
+  </script>
+</body>
+</html>

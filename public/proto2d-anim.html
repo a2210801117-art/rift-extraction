@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="data:," />
+<title>2D 角色动画验证 · 暗影峡谷</title>
+<style>
+  html,body{margin:0;height:100%;background:#070d19;overflow:hidden;font-family:system-ui,"Microsoft YaHei",sans-serif;color:#dfe6f2}
+  #c{display:block;width:100vw;height:100vh}
+  .panel{position:fixed;border:1px solid rgba(104,168,201,.24);border-left:2px solid #28d8e8;border-radius:6px;background:rgba(5,12,22,.8);pointer-events:none}
+  #hud{left:16px;top:14px;padding:10px 13px;min-width:270px}
+  #hud h1{font-size:15px;font-weight:650;margin:0 0 5px;color:#dbeeff;letter-spacing:.4px}
+  #hud p{font-size:12px;margin:0 0 3px;color:#aabbd0}
+  #state{color:#ffd35d;font-weight:700}
+  #heroName{color:#58e1e6;font-weight:700}
+  #phase{color:#8fe3ff;font-variant-numeric:tabular-nums}
+  #controls{right:16px;top:14px;padding:9px 11px;font-size:12px;color:#c4d1df;text-align:right;line-height:1.75}
+  kbd{background:#17263a;border:1px solid #38506e;border-radius:4px;padding:1px 5px;color:#e8f3ff}
+  #demo{position:fixed;left:50%;top:14px;transform:translateX(-50%);padding:8px 14px;border:1px solid rgba(90,209,236,.45);border-radius:6px;background:rgba(15,42,58,.9);color:#d9f7ff;font:600 12px system-ui,"Microsoft YaHei",sans-serif;cursor:pointer;pointer-events:auto}
+  #demo:hover{background:rgba(23,77,97,.95)}
+  #demo.on{background:rgba(255,160,60,.2);border-color:#ffb454;color:#ffd9a8}
+  #hero-picker{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:5px;max-width:calc(100vw - 24px);padding:6px;border:1px solid rgba(94,157,189,.28);border-radius:8px;background:rgba(5,10,18,.88);overflow-x:auto;scrollbar-width:none}
+  #hero-picker::-webkit-scrollbar{display:none}
+  .hero-chip{flex:0 0 62px;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:3px 2px;border:1px solid rgba(151,175,202,.17);border-radius:5px;background:rgba(12,20,32,.8);color:#aebdd0;font:600 10px/1.2 system-ui,"Microsoft YaHei",sans-serif;cursor:pointer;pointer-events:auto}
+  .hero-chip img{width:38px;height:47px;object-fit:contain;object-position:center bottom;filter:saturate(.9)}
+  .hero-chip.on{border-color:#55dce6;background:rgba(23,76,88,.54);color:#efffff;box-shadow:0 0 0 1px rgba(85,220,230,.15)}
+  @media(max-width:700px){#hud{left:8px;top:8px;padding:7px 9px;min-width:180px}#hud h1{font-size:13px}#hud p{font-size:10px}#controls{right:8px;top:8px;font-size:10px;padding:5px 7px}.hero-chip{flex-basis:54px;height:58px}.hero-chip img{width:32px;height:40px}#demo{top:auto;bottom:84px;font-size:11px}}
+</style>
+<script type="importmap">
+{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud" class="panel">
+  <h1>暗影峡谷 · 2D 角色动画验证 <small style="font-size:9px;color:#81a2b8">ANIM POC</small></h1>
+  <p><span id="heroName">伊泽瑞尔</span>　状态 <span id="state">待机</span></p>
+  <p>立绘程序化骨骼 · 攻击/施法/受击 · AI 技能图集</p>
+  <p>帧相位 <span id="phase">idle 0.00</span></p>
+</div>
+<div id="controls" class="panel">
+  <div><kbd>WASD</kbd> 移动　<kbd>1–0</kbd> 换英雄</div>
+  <div><kbd>J</kbd> 普攻　<kbd>K</kbd> 施法　<kbd>L</kbd> 受击</div>
+  <div>隔离预览 · 正式游戏未切换</div>
+</div>
+<button id="demo" type="button">▶ 自动演示全部动作</button>
+<nav id="hero-picker" aria-label="英雄预览选择"></nav>
+<script type="module">
+import * as THREE from 'three';
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.setClearColor(0x070d19);
+
+const scene = new THREE.Scene();
+const ASPECT = innerWidth / innerHeight;
+const VIEW = new URLSearchParams(location.search).has('closeup') ? 11 : 26;
+const camera = new THREE.OrthographicCamera(-VIEW*ASPECT/2, VIEW*ASPECT/2, VIEW/2, -VIEW/2, 0.1, 200);
+camera.position.set(30, 30, 30);
+camera.lookAt(0, 0, 0);
+scene.add(new THREE.AmbientLight(0x5a80b5, 2.2));
+const key = new THREE.DirectionalLight(0x8fd8ff, 1.4);
+key.position.set(20, 40, 10);
+scene.add(key);
+const magenta = new THREE.PointLight(0xff2d8f, 30, 60);
+magenta.position.set(-14, 10, -14);
+scene.add(magenta);
+
+const GRID = 24, CELL = 2;
+const tileCanvas=document.createElement('canvas');tileCanvas.width=tileCanvas.height=192;
+const tx=tileCanvas.getContext('2d');
+tx.fillStyle='#101b2c';tx.fillRect(0,0,192,192);
+tx.fillStyle='rgba(60,87,118,.13)';tx.fillRect(10,10,172,172);
+tx.strokeStyle='rgba(119,164,192,.15)';tx.lineWidth=2;tx.strokeRect(3,3,186,186);
+tx.fillStyle='rgba(34,202,220,.22)';tx.fillRect(20,20,35,2);tx.fillRect(20,20,2,22);
+tx.fillStyle='rgba(244,67,166,.20)';tx.fillRect(137,170,34,2);tx.fillRect(169,148,2,24);
+const tileTex=new THREE.CanvasTexture(tileCanvas);tileTex.colorSpace=THREE.SRGBColorSpace;tileTex.wrapS=tileTex.wrapT=THREE.RepeatWrapping;tileTex.repeat.set(GRID/2,GRID/2);tileTex.anisotropy=renderer.capabilities.getMaxAnisotropy();
+const roadMat = new THREE.MeshStandardMaterial({ map:tileTex, color:0x91a8bd, roughness:0.82, metalness:0.18 });
+const blockMat = new THREE.MeshStandardMaterial({ color: 0x1b2942, roughness: 0.8 });
+const neonEdge = new THREE.LineBasicMaterial({ color: 0x2ad0ff, transparent: true, opacity: 0.5 });
+const isWall = (x, z) => {
+  if (Math.abs(x) > 9 && Math.abs(z) > 9) return (x + z) % 3 !== 0;
+  if (x === 3 && z > -6 && z < 6) return z % 2 === 0;
+  if (z === -3 && x > -7 && x < 2) return x % 3 === 0;
+  return false;
+};
+const ground = new THREE.Group(); scene.add(ground);
+for (let gx = -GRID/2; gx < GRID/2; gx++) for (let gz = -GRID/2; gz < GRID/2; gz++) {
+  const wx = gx * CELL, wz = gz * CELL;
+  if (isWall(gx, gz)) {
+    const h = 2.4 + ((gx * 7 + gz * 13) % 5) * 0.5;
+    const b = new THREE.Mesh(new THREE.BoxGeometry(CELL * 0.9, h, CELL * 0.9), blockMat);
+    b.position.set(wx, h / 2, wz); ground.add(b);
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(b.geometry), neonEdge);
+    edges.position.copy(b.position); ground.add(edges);
+  }
+}
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(GRID*CELL,GRID*CELL),roadMat);floor.rotation.x=-Math.PI/2;floor.position.y=-.12;ground.add(floor);
+for(const z of [-8,0,8]){
+  const lane=new THREE.Mesh(new THREE.BoxGeometry(0.035,.018,GRID*CELL),new THREE.MeshBasicMaterial({color:z===0?0x20bed1:0x9340b8,transparent:true,opacity:z===0?.34:.16}));
+  lane.position.set(0,.025,z);ground.add(lane);
+}
+const ring = new THREE.Mesh(new THREE.RingGeometry(2.6,3.1,48),new THREE.MeshBasicMaterial({color:0x2ad0ff,side:THREE.DoubleSide,transparent:true,opacity:.85}));
+ring.rotation.x=-Math.PI/2;ring.position.set(14,.06,14);scene.add(ring);
+
+const HEROES=[
+  {id:'ezreal',name:'伊泽瑞尔',scale:5.1,color:0x54d6ff},
+  {id:'lux',name:'拉克丝',scale:5,color:0xffdf78},
+  {id:'garen',name:'盖伦',scale:5.65,color:0x81bfff},
+  {id:'jinx',name:'金克丝',scale:5.15,color:0xff77cf},
+  {id:'ashe',name:'艾希',scale:5.15,color:0x9cecff},
+  {id:'ahri',name:'阿狸',scale:5.15,color:0xff93c8},
+  {id:'annie',name:'安妮',scale:4.2,color:0xff8752},
+  {id:'leona',name:'蕾欧娜',scale:5.55,color:0xffd35d},
+  {id:'pyke',name:'派克',scale:5.25,color:0x43d8c6},
+  {id:'teemo',name:'提莫',scale:3.55,color:0x9bdf68},
+];
+const loader = new THREE.TextureLoader();
+const textureCache=new Map();
+function heroTexture(id){if(!textureCache.has(id)){const tex=loader.load(`./assets/hero-lobby/${id}.png`);tex.colorSpace=THREE.SRGBColorSpace;textureCache.set(id,tex);}return textureCache.get(id);}
+
+const shadowCanvas=document.createElement('canvas');shadowCanvas.width=shadowCanvas.height=128;
+const sh=shadowCanvas.getContext('2d'),sg=sh.createRadialGradient(64,64,4,64,64,62);
+sg.addColorStop(0,'rgba(0,0,0,.50)');sg.addColorStop(.42,'rgba(0,0,0,.25)');sg.addColorStop(1,'rgba(0,0,0,0)');
+sh.fillStyle=sg;sh.fillRect(0,0,128,128);
+const shadowTex=new THREE.CanvasTexture(shadowCanvas);shadowTex.colorSpace=THREE.SRGBColorSpace;
+
+// 挥砍弧光：程序化生成的 billboard 扇形，攻击时淡出。
+const slashCanvas=document.createElement('canvas');slashCanvas.width=slashCanvas.height=256;
+const sc=slashCanvas.getContext('2d');
+sc.clearRect(0,0,256,256);
+sc.strokeStyle='rgba(180,240,255,.95)';sc.lineWidth=13;sc.lineCap='round';
+sc.beginPath();sc.arc(128,150,96,-2.55,-0.55);sc.stroke();
+sc.strokeStyle='rgba(90,220,255,.55)';sc.lineWidth=24;
+sc.beginPath();sc.arc(128,150,96,-2.45,-0.65);sc.stroke();
+const slashTex=new THREE.CanvasTexture(slashCanvas);slashTex.colorSpace=THREE.SRGBColorSpace;
+const slash=new THREE.Sprite(new THREE.SpriteMaterial({map:slashTex,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));
+slash.scale.set(7,7,1);slash.renderOrder=6;scene.add(slash);
+
+// 施法抬手光环：程序化地面脉冲。
+const castRing=new THREE.Mesh(new THREE.RingGeometry(1.0,1.35,40),new THREE.MeshBasicMaterial({color:0xffd35d,side:THREE.DoubleSide,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
+castRing.rotation.x=-Math.PI/2;castRing.renderOrder=5;scene.add(castRing);
+
+// AI 4×4 技能图集 flipbook（复用现有 Jinx R 爆点资产）。
+const atlasTex=loader.load('./assets/ai-generated/vfx/jinx-r-rocket-impact-4x4.png');
+atlasTex.colorSpace=THREE.SRGBColorSpace;atlasTex.repeat.set(.25,.25);
+const atlasMat=new THREE.MeshBasicMaterial({map:atlasTex,transparent:true,opacity:0,alphaTest:.16,depthWrite:false,side:THREE.DoubleSide,toneMapped:false,blending:THREE.AdditiveBlending});
+const atlas=new THREE.Mesh(new THREE.PlaneGeometry(5.4,5.4),atlasMat);
+atlas.rotation.x=-Math.PI/2;atlas.renderOrder=7;scene.add(atlas);
+
+let selectedHero=0;
+const hero=HEROES[0];
+const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:heroTexture(hero.id),transparent:true,depthWrite:false}));
+sprite.renderOrder=3;scene.add(sprite);
+const shadow=new THREE.Mesh(new THREE.PlaneGeometry(1.7,.9),new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false,toneMapped:false}));
+shadow.rotation.x=-Math.PI/2;shadow.renderOrder=1;scene.add(shadow);
+const selRing=new THREE.Mesh(new THREE.RingGeometry(.9,1.1,32),new THREE.MeshBasicMaterial({color:hero.color,side:THREE.DoubleSide,transparent:true,opacity:.9}));
+selRing.rotation.x=-Math.PI/2;selRing.renderOrder=2;scene.add(selRing);
+
+const pos={x:0,z:2};
+let face=1;
+// 动作状态机：idle / run / attack / cast / hurt，后三者为定时动作。
+let state='idle', stateT=0, stateDur=0;
+const stateName={idle:'待机',run:'跑动',attack:'普攻挥砍',cast:'施法抬手',hurt:'受击后仰'};
+function trigger(s,dur){state=s;stateT=0;stateDur=dur;}
+
+function chooseHero(i){
+  selectedHero=(i+HEROES.length)%HEROES.length;
+  const h=HEROES[selectedHero];
+  sprite.material.map=heroTexture(h.id);sprite.material.needsUpdate=true;
+  selRing.material.color.setHex(h.color);
+  document.getElementById('heroName').textContent=h.name;
+  chips.forEach((c,k)=>c.classList.toggle('on',k===selectedHero));
+}
+const picker=document.getElementById('hero-picker');const chips=[];
+HEROES.forEach((h,i)=>{
+  const c=document.createElement('button');c.type='button';c.className='hero-chip'+(i===0?' on':'');
+  c.innerHTML=`<img src="./assets/hero-lobby/${h.id}.png" alt=""><span>${h.name}</span>`;
+  c.addEventListener('click',()=>chooseHero(i));picker.appendChild(c);chips.push(c);
+});
+
+const keys=new Set();
+addEventListener('keydown',e=>{
+  const k=e.key.toLowerCase();
+  if(/^[0-9]$/.test(k)){chooseHero(k==='0'?9:Number(k)-1);return;}
+  if(k==='j'&&state!=='attack')trigger('attack',0.42);
+  if(k==='k'&&state!=='cast')trigger('cast',0.72);
+  if(k==='l'&&state!=='hurt')trigger('hurt',0.5);
+  keys.add(k);
+});
+addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+
+let demo=false, demoStep=0, demoT=0;
+const demoBtn=document.getElementById('demo');
+demoBtn.addEventListener('click',()=>{
+  demo=!demo;demoBtn.classList.toggle('on',demo);
+  demoBtn.textContent=demo?'■ 停止演示':'▶ 自动演示全部动作';
+  if(demo){demoStep=0;demoT=0;}
+});
+
+const clock=new THREE.Clock();
+function move(dt){
+  let dx=0,dz=0;
+  if(keys.has('w'))dz-=1;if(keys.has('s'))dz+=1;if(keys.has('a'))dx-=1;if(keys.has('d'))dx+=1;
+  const moving=dx||dz;
+  if(moving){
+    const len=Math.hypot(dx,dz);dx/=len;dz/=len;
+    const nx=pos.x+dx*8*dt,nz=pos.z+dz*8*dt;
+    const gx=Math.round(nx/CELL),gz=Math.round(nz/CELL);
+    if(!isWall(gx,gz)&&Math.abs(nx)<22&&Math.abs(nz)<22){pos.x=nx;pos.z=nz;
+      const sd=-dx+dz;if(Math.abs(sd)>.04)face=sd<0?-1:1;
+    }
+  }
+  if(state==='idle'||state==='run'){
+    const want=moving?'run':'idle';
+    if(state!==want){state=want;stateT=0;}
+  }
+}
+
+// 程序化骨骼：把单张立绘拆成可动参数——呼吸、颠簸、前冲、挥砍倾角、受击红闪。
+function animate(dt,t){
+  const h=HEROES[selectedHero];
+  const baseW=h.scale*0.67, baseH=h.scale, baseY=baseH/2;
+  let scaleX=baseW*face, scaleY=baseH, posY=baseY, posXO=0, posZO=0, rot=0;
+  let cr=1,cg=1,cb=1;
+
+  if(state==='idle'){
+    const br=Math.sin(t*2.4);
+    scaleY=baseH*(1+br*0.022);scaleX=baseW*face*(1-br*0.015);posY=baseY+br*0.05;
+  }else if(state==='run'){
+    const cyc=Math.sin(t*12);
+    posY=baseY+Math.abs(cyc)*0.24;scaleY=baseH*(1+cyc*0.02);
+    rot=cyc*0.05*face;
+  }else if(state==='attack'){
+    const p=Math.min(1,stateT/stateDur);
+    const lunge=Math.sin(Math.min(1,p/0.42)*Math.PI)*0.85;
+    posXO=face*lunge;posZO=-lunge*0.35;
+    rot=Math.sin(Math.min(1,p/0.5)*Math.PI)*0.16*face;
+    scaleY=baseH*(1+Math.sin(p*Math.PI)*0.04);
+    slash.position.set(pos.x+face*1.3,t*0+2.5,pos.z-1.0);
+    slash.material.rotation=face>0?-0.5:0.5;
+    slash.material.opacity=Math.sin(Math.min(1,p/0.6)*Math.PI)*0.9;
+    slash.scale.x=Math.abs(slash.scale.x)*(face>0?1:1);
+  }else if(state==='cast'){
+    const p=Math.min(1,stateT/stateDur);
+    const lift=Math.sin(Math.min(1,p/0.4)*Math.PI);
+    scaleY=baseH*(1+lift*0.06);posY=baseY+lift*0.18;
+    cr=1+lift*0.18;cg=1+lift*0.14;cb=1+lift*0.05;
+    castRing.position.set(pos.x,.12,pos.z);
+    castRing.scale.setScalar(1+lift*2.2);
+    castRing.material.opacity=lift*0.75;
+    const fp=Math.min(1,p/0.68);
+    const fr=Math.min(15,Math.floor(fp*16));
+    atlasTex.offset.set((fr%4)/4,1-(Math.floor(fr/4)+1)/4);
+    atlas.position.set(pos.x,.2,pos.z);
+    atlasMat.opacity=fp<.1?fp/.1:(fp>.82?(1-fp)/.18:1);
+  }else if(state==='hurt'){
+    const p=Math.min(1,stateT/stateDur);
+    const blink=(Math.sin(p*Math.PI*7)>0)?1:0;
+    cr=1;cg=0.42+blink*0.4;cb=0.42+blink*0.4;
+    posXO=-face*Math.sin(p*Math.PI)*0.5;
+    rot=-Math.sin(p*Math.PI)*0.2*face;
+  }
+
+  if(state==='attack'){stateT+=dt;if(stateT>=stateDur){trigger('idle',0);slash.material.opacity=0;}}
+  else if(state==='cast'){stateT+=dt;if(stateT>=stateDur){trigger('idle',0);castRing.material.opacity=0;atlasMat.opacity=0;}}
+  else if(state==='hurt'){stateT+=dt;if(stateT>=stateDur)trigger('idle',0);}
+
+  if(state!=='attack')slash.material.opacity=Math.max(0,slash.material.opacity-dt*3);
+  if(state!=='cast'){castRing.material.opacity=Math.max(0,castRing.material.opacity-dt*3);atlasMat.opacity=Math.max(0,atlasMat.opacity-dt*3);}
+
+  sprite.scale.set(Math.abs(scaleX),scaleY,1);
+  if(face<0)sprite.scale.x*=-1;
+  sprite.position.set(pos.x+posXO,posY,pos.z+posZO);
+  sprite.material.rotation=rot;
+  sprite.material.color.setRGB(cr,cg,cb);
+  shadow.position.set(pos.x+posXO*.4,.02,pos.z+posZO*.4);
+  const shrink=state==='run'?1-Math.abs(Math.sin(t*12))*0.12:1;
+  shadow.scale.set((h.scale/5)*shrink,(h.scale/5)*shrink,1);
+  selRing.position.set(pos.x,.08,pos.z);
+  document.getElementById('state').textContent=stateName[state];
+  document.getElementById('phase').textContent=`${state} ${stateDur?Math.min(1,stateT/stateDur).toFixed(2):'0.00'}`;
+}
+
+function runDemo(dt){
+  if(!demo)return;
+  demoT+=dt;
+  if(state==='idle'&&demoT>0.9){
+    demoT=0;demoStep=(demoStep+1)%4;
+    if(demoStep===1)trigger('attack',0.42);
+    else if(demoStep===2)trigger('cast',0.72);
+    else if(demoStep===3)trigger('hurt',0.5);
+  }
+}
+
+function loop(){
+  const dt=Math.min(clock.getDelta(),0.05);const t=clock.elapsedTime;
+  runDemo(dt);move(dt);animate(dt,t);
+  ring.material.opacity=0.6+Math.sin(t*3)*0.25;
+  camera.position.set(pos.x+30,30,pos.z+30);camera.lookAt(pos.x,0,pos.z);
+  renderer.render(scene,camera);
+  requestAnimationFrame(loop);
+}
+chooseHero(0);loop();
+addEventListener('resize',()=>{
+  const a=innerWidth/innerHeight;
+  camera.left=-VIEW*a/2;camera.right=VIEW*a/2;camera.top=VIEW/2;camera.bottom=-VIEW/2;
+  camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);
+});
+window.__animProbe={
+  get state(){return state;},
+  fire:(s)=>trigger(s,s==='cast'?0.72:s==='attack'?0.42:0.5),
+  hero:(i)=>chooseHero(i),
+  get sprite(){return {scale:{x:sprite.scale.x,y:sprite.scale.y},pos:{x:sprite.position.x,y:sprite.position.y},color:sprite.material.color.getHex(),rot:sprite.material.rotation};}
+};
+</script>
+</body>
+</html>

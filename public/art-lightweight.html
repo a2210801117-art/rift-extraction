@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>角色美术 · 轻量候选</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#192638;color:#f2e5cc;font-family:system-ui,'Microsoft YaHei',sans-serif}canvas{display:block;width:100%;height:100vh}header{position:absolute;top:28px;left:4%;pointer-events:none}h1{font-size:25px;margin:0 0 8px}p{color:#b8c6cd;font-size:14px;margin:0}footer{position:absolute;bottom:30px;left:0;width:100%;display:flex;justify-content:space-around;text-align:center;pointer-events:none}footer b{display:block;color:#f4d399;font-size:20px}footer span{color:#a8bccb;font-size:13px}nav{position:absolute;top:30px;right:4%;display:flex;gap:8px}button{padding:9px 16px;border:1px solid #78949c;background:#243b4e;color:#fff;border-radius:7px;cursor:pointer}</style>
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.js","three/addons/":"/vendor/three/addons/"}}</script></head>
+<body><header><h1>轻量 3D · 自然卡通候选</h1><p>真实模型实时渲染 · 连续服装轮廓 · 128×128 统一配色贴图</p><p id="status">正在载入角色…</p></header><nav><button id="pose">展示行走</button><button id="turn">旋转观察</button></nav><footer><div><b>重甲骑士</b><span>护甲与披肩</span></div><div><b>荒野战士</b><span>皮革与毛领</span></div><div><b>秘术法师</b><span>长袍与宽帽</span></div><div><b>森林游侠</b><span>绿色服装与护腕</span></div><div><b>兜帽刺客</b><span>兜帽与暗色披肩</span></div></footer>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {prepareHeroRig,resetHeroProportions,applyHeroProportions,visibleHeroBounds,groundHeroFeet} from '/src/hero-rig.js';
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;document.body.prepend(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#192638');
+const camera=new THREE.PerspectiveCamera(33,innerWidth/innerHeight,.1,60);camera.position.set(0,4.7,14);camera.lookAt(0,1.1,0);
+scene.add(new THREE.HemisphereLight(0xd9eeff,0x677184,2));
+const key=new THREE.DirectionalLight(0xffe6c6,3);key.position.set(-4,8,7);scene.add(key);const rim=new THREE.DirectionalLight(0x9bd9ff,2);rim.position.set(4,5,-4);scene.add(rim);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.MeshStandardMaterial({color:0x25374b,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-.05;scene.add(floor);
+const items=[],loader=new GLTFLoader();let walking=false,turning=false;
+for(const [i,name]of ['Knight','Barbarian','Mage','Rogue','Rogue_Hooded'].entries()){
+ const gltf=await loader.loadAsync(`/assets/kaykit-adventurers/${name}-web.glb`);const root=gltf.scene;const rig=prepareHeroRig(root,name);
+ const box=visibleHeroBounds(root),scale=2.25/(box.max.y-box.min.y);root.scale.setScalar(scale);root.position.set((i-2)*2.25-(box.min.x+box.max.x)/2*scale,-box.min.y*scale,-(box.min.z+box.max.z)/2*scale);
+ root.traverse(o=>{if(o.isMesh){o.material.roughness=.85;o.material.metalness=.02;}});scene.add(root);
+ const base=new THREE.Mesh(new THREE.CylinderGeometry(.78,.86,.13,48),new THREE.MeshStandardMaterial({color:0x405a6e,roughness:.6}));base.position.set((i-2)*2.25,-.04,0);scene.add(base);
+ const mixer=new THREE.AnimationMixer(root),actions={};for(const a of gltf.animations)actions[a.name]=mixer.clipAction(a);actions.Idle?.play();items.push({root,mixer,actions,rig});
+}
+const report=await(await fetch('/assets/kaykit-adventurers/web-report.json')).json();const bytes=report.reduce((s,r)=>s+r.webBytes,0);document.querySelector('#status').textContent=`5 个模型合计 ${(bytes/1024/1024).toFixed(2)} MB · 每个角色 ${Math.min(...report.map(r=>r.triangles))}–${Math.max(...report.map(r=>r.triangles))} 三角面`;
+document.querySelector('#pose').onclick=()=>{walking=!walking;for(const i of items){i.mixer.stopAllAction();i.actions[walking?'Walking_A':'Idle']?.reset().play();}document.querySelector('#pose').textContent=walking?'展示待机':'展示行走';};document.querySelector('#turn').onclick=()=>turning=!turning;
+const clock=new THREE.Clock();renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05);for(const i of items){resetHeroProportions(i.rig);i.mixer.update(dt);applyHeroProportions(i.rig);groundHeroFeet(i.rig);if(turning)i.root.rotation.y+=dt*.45;}renderer.render(scene,camera);});
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});window.artStudio={items,renderer,scene,camera};window.artReady=true;
+</script></body></html>

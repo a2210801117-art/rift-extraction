@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="icon" href="data:,">
+<title>赛博朋克英雄步行动作 · 2.5D验证</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07101a;color:#d9f1ff;font:14px system-ui,"Microsoft YaHei",sans-serif}canvas{display:block;width:100%;height:100%}.hud{position:fixed;z-index:1;top:16px;left:16px;padding:12px 15px;border:1px solid #257d91;border-left:3px solid #2ae2ee;background:#06121dda;box-shadow:0 0 26px #00d5e622;pointer-events:none}.hud h1{font-size:15px;margin:0 0 5px}.hud p{font-size:12px;line-height:1.6;color:#a9c4d2;margin:0}.hud b{color:#66e5ef}.note{position:fixed;right:16px;top:16px;background:#06121dda;border:1px solid #344557;padding:10px 13px;color:#aac1ce;font-size:12px;pointer-events:none}.bar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);padding:7px 12px;border:1px solid #29445a;background:#081522db;color:#d1e8f2;font-size:12px;white-space:nowrap;pointer-events:none}.state{color:#53e1e7}#auto-walk{position:fixed;z-index:2;top:122px;left:16px;padding:9px 14px;border:1px solid #2996a7;border-radius:4px;background:#092630;color:#d8fbff;font:600 12px system-ui,"Microsoft YaHei",sans-serif;cursor:pointer}#auto-walk.on{border-color:#d99a43;background:#382512;color:#ffe1aa}@media(max-width:700px){.hud{top:8px;left:8px;padding:8px 10px}.note{top:8px;right:8px;padding:7px 9px;font-size:10px}.bar{bottom:8px;font-size:10px}#auto-walk{top:108px;left:8px;padding:8px 12px}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+</head>
+<body>
+<div class="hud"><h1>德玛西亚重装先锋 <b>· CYBER ARMOR</b></h1><p>AI立绘图集 · 4×2行走循环 · 八个连续步态</p><p>角色根节点由位移驱动　动作相位：<span class="state" id="phase">待机</span></p></div>
+<div class="note">隔离美术验证　·　正式游戏未切换</div>
+<button id="auto-walk" type="button">▶ 自动步行</button>
+<div class="bar">WASD / 方向键移动　·　观察双腿交替迈步与披风随动　·　停止时脚底稳定</div>
+<script type="module">
+import * as THREE from 'three';
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.setClearColor(0x08121e);renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x08121e,24,60);
+const aspect=innerWidth/innerHeight;let view=innerHeight<=500?18:24;
+const camera=new THREE.OrthographicCamera(-view*aspect/2,view*aspect/2,view/2,-view/2,.1,100);camera.position.set(16,20,23);camera.lookAt(0,0,0);
+scene.add(new THREE.HemisphereLight(0x8dcaff,0x101321,2));const key=new THREE.DirectionalLight(0xd8edff,2.3);key.position.set(-8,18,10);scene.add(key);const cyan=new THREE.PointLight(0x00dfff,34,28);cyan.position.set(5,5,-3);scene.add(cyan);const pink=new THREE.PointLight(0xff287d,20,20);pink.position.set(-7,3,5);scene.add(pink);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(70,70),new THREE.MeshStandardMaterial({color:0x111b29,roughness:.8,metalness:.25}));floor.rotation.x=-Math.PI/2;floor.position.y=-.04;scene.add(floor);
+const grid=new THREE.GridHelper(70,35,0x168195,0x1b3547);grid.position.y=-.025;grid.material.transparent=true;grid.material.opacity=.33;scene.add(grid);
+for(let i=-3;i<=3;i++){if(!i)continue;let o=new THREE.Mesh(new THREE.BoxGeometry(.11,.04,14),new THREE.MeshBasicMaterial({color:i%2?0x00d9ed:0xff3485,transparent:true,opacity:.6}));o.position.set(i*3,.01,0);scene.add(o)}
+const texture=await new THREE.TextureLoader().loadAsync('./assets/ai-generated/heroes/garen-cyberpunk-walk-4x2-1792-v2.png');texture.colorSpace=THREE.SRGBColorSpace;texture.magFilter=THREE.LinearFilter;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.generateMipmaps=true;texture.wrapS=texture.wrapT=THREE.ClampToEdgeWrapping;texture.repeat.set(.25,.5);texture.offset.set(0,.5);texture.needsUpdate=true;
+const material=new THREE.SpriteMaterial({map:texture,transparent:true,alphaTest:.11,depthWrite:false});const hero=new THREE.Sprite(material);hero.scale.set(7.4,7.4,1);hero.position.set(0,.08,0);hero.center.set(.5,.04);scene.add(hero);
+window.__walkcycleTexture=texture;window.__walkcycleReady=true;
+const ring=new THREE.Mesh(new THREE.TorusGeometry(1.02,.035,8,64),new THREE.MeshBasicMaterial({color:0x20d9ed,transparent:true,opacity:.88}));ring.rotation.x=Math.PI/2;ring.position.y=.035;scene.add(ring);
+const shadow=new THREE.Mesh(new THREE.CircleGeometry(.78,40),new THREE.MeshBasicMaterial({color:0x01060b,transparent:true,opacity:.45,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.02;scene.add(shadow);
+const keys=new Set();let autoWalk=false;const autoButton=document.querySelector('#auto-walk');autoButton.addEventListener('click',()=>{autoWalk=!autoWalk;autoButton.classList.toggle('on',autoWalk);autoButton.textContent=autoWalk?'■ 停止步行':'▶ 自动步行'});addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(k)){keys.add(k);e.preventDefault()} });addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>keys.clear());
+let x=0,z=0,phase=0,last=performance.now();const phaseEl=document.querySelector('#phase');
+function frame(now){const dt=Math.min((now-last)/1000,.05);last=now;const startX=x,startZ=z;let dx=(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0),dz=(keys.has('s')||keys.has('arrowdown')?1:0)-(keys.has('w')||keys.has('arrowup')?1:0);if(!dx&&!dz&&autoWalk)dx=1;const len=Math.hypot(dx,dz);if(len){dx/=len;dz/=len;x+=dx*5.2*dt;z+=dz*5.2*dt;const travel=Math.hypot(x-startX,z-startZ);phase=(phase+travel/3.62*Math.PI*2)%(Math.PI*2);const frameIndex=Math.floor(phase/(Math.PI*2)*8)%8;const col=frameIndex%4,row=Math.floor(frameIndex/4);texture.offset.set(col*.25,row===0?.5:0);phaseEl.textContent=`走路 ${frameIndex+1}/8`;hero.scale.x=Math.abs(hero.scale.x)*(dx<-.05?-1:1)}else{phase=0;texture.offset.set(0,.5);phaseEl.textContent='停步（脚底锁定）'}hero.position.set(x,.08,z);window.__walkcyclePosition={x,z};ring.position.set(x,.035,z);shadow.position.set(x,.02,z);camera.position.x=16+x*.18;camera.position.z=23+z*.18;camera.lookAt(x*.18,0,z*.18);renderer.render(scene,camera);requestAnimationFrame(frame)}requestAnimationFrame(frame);
+addEventListener('resize',()=>{const a=innerWidth/innerHeight;view=innerHeight<=500?18:24;camera.left=-view*a/2;camera.right=view*a/2;camera.top=view/2;camera.bottom=-view/2;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script>
+</body></html>

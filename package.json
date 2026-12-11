@@ -1,0 +1,22 @@
+{
+  "name": "rift-extraction",
+  "private": true,
+  "version": "1.0.0",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "smoke": "node scripts/smoke.mjs",
+    "export-mp3": "node scripts/export-mp3.mjs",
+    "audio-probe": "node scripts/audio-probe.mjs"
+  },
+  "dependencies": {
+    "@babylonjs/core": "^9.38.1",
+    "@babylonjs/loaders": "^9.38.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "lamejs": "^1.2.1",
+    "puppeteer-core": "^26.0.0"
+  }
+}

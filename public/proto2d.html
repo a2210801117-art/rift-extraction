@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="data:," />
+<title>2D 等距原型 · 暗影峡谷</title>
+<style>
+  html,body{margin:0;height:100%;background:#070d19;overflow:hidden;font-family:system-ui,"Microsoft YaHei",sans-serif;color:#dfe6f2}
+  #c{display:block;width:100vw;height:100vh}
+  #hud{position:fixed;left:16px;top:14px;padding:10px 13px;min-width:250px;pointer-events:none;border:1px solid rgba(104,168,201,.24);border-left:2px solid #28d8e8;border-radius:6px;background:rgba(5,12,22,.78);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+  #hud h1{font-size:16px;font-weight:650;margin:0 0 4px;color:#dbeeff;letter-spacing:.5px}
+  #hud p{font-size:12px;margin:0 0 2px;color:#aabbd0}
+  #heroName{color:#58e1e6;font-size:13px;font-weight:700}
+  #fx-preview{margin-top:6px;padding:5px 8px;border:1px solid rgba(90,209,236,.42);border-radius:4px;background:rgba(15,42,58,.75);color:#d9f7ff;font:600 11px/1.2 system-ui,"Microsoft YaHei",sans-serif;cursor:pointer;pointer-events:auto}
+  #fx-preview:hover{background:rgba(23,77,97,.9)}
+  #controls{position:fixed;right:16px;top:14px;font-size:12px;color:#c4d1df;text-align:right;line-height:1.7;padding:8px 10px;border:1px solid rgba(104,168,201,.2);border-radius:6px;background:rgba(5,12,22,.74)}
+  .mobile-controls{display:none}
+  kbd{background:#17263a;border:1px solid #38506e;border-radius:4px;padding:1px 5px;color:#e8f3ff}
+  #hero-picker{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:5px;max-width:calc(100vw - 24px);padding:6px;border:1px solid rgba(94,157,189,.28);border-radius:8px;background:rgba(5,10,18,.88);box-shadow:0 8px 26px rgba(0,0,0,.42);overflow-x:auto;scrollbar-width:none;backdrop-filter:blur(5px)}
+  #hero-picker::-webkit-scrollbar{display:none}
+  .hero-chip{flex:0 0 62px;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:3px 2px;border:1px solid rgba(151,175,202,.17);border-radius:5px;background:rgba(12,20,32,.8);color:#aebdd0;font:600 10px/1.2 system-ui,"Microsoft YaHei",sans-serif;cursor:pointer;touch-action:manipulation}
+  .hero-chip img{width:38px;height:47px;object-fit:contain;object-position:center bottom;filter:saturate(.9)}
+  .hero-chip.on{border-color:#55dce6;background:rgba(23,76,88,.54);color:#efffff;box-shadow:0 0 0 1px rgba(85,220,230,.15)}
+  .hero-chip.on img{filter:saturate(1.12)}
+  @media(max-width:900px) and (orientation:landscape){#hud{left:8px;top:8px;padding:6px 9px;min-width:205px}#hud h1{font-size:13px}#hud p{font-size:12px;margin-bottom:2px}#heroName{font-size:14px}#heroRole{font-size:12px}#controls{right:8px;top:8px;font-size:11px;padding:5px 8px;line-height:1.35}.desktop-controls{display:none}.mobile-controls{display:block}#hero-picker{width:min(300px,calc(100vw - 24px));max-width:calc(100vw - 24px);bottom:6px;gap:4px;padding:4px;scroll-snap-type:x mandatory;touch-action:pan-x}.hero-chip{flex:0 0 58px;height:58px;font-size:12px;scroll-snap-align:center;touch-action:pan-x}.hero-chip img{width:32px;height:36px}#fx-preview{font-size:11px;padding:5px 8px}}
+  @media(max-width:700px) and (orientation:portrait){#hud{left:8px;top:8px;padding:7px 9px;min-width:185px}#hud h1{font-size:13px}#hud p{font-size:11px}#controls{right:8px;top:8px;font-size:10px;padding:5px 7px}.hero-chip{flex-basis:54px;height:58px}.hero-chip img{width:32px;height:40px}#hero-picker{bottom:7px;max-width:calc(100vw - 12px);gap:3px;padding:4px}}
+</style>
+<script type="importmap">
+{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud">
+  <h1>暗影峡谷 · 2D 等距战斗层 <small style="font-size:9px;color:#81a2b8">P1</small></h1>
+  <p><span id="heroName">伊泽瑞尔</span>　<span id="heroRole">秘术射手</span></p>
+  <p>立绘 Sprite · 斜45°街区 · 视角跟随</p>
+  <p>AI 野怪样片：霓虹影狼 · 4×2 跑动循环</p>
+  <button id="fx-preview" type="button">播放特效样片</button>
+</div>
+<div id="controls">
+  <div class="desktop-controls"><div><kbd>WASD</kbd> 移动　<kbd>1–0</kbd> 换英雄</div><div>数字键或点选底栏角色</div><div>隔离预览 · 正式游戏未切换</div></div>
+  <div class="mobile-controls">横屏预览 · 左右滑动选英雄</div>
+</div>
+<nav id="hero-picker" aria-label="英雄预览选择"></nav>
+<script type="module">
+import * as THREE from 'three';
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.setClearColor(0x070d19);
+
+const scene = new THREE.Scene();
+// 正交相机做等距：位置偏 (+x,+y,+z) 看向原点
+const ASPECT = innerWidth / innerHeight;
+const viewHeight=()=>innerWidth<=900&&innerHeight<=500?22:26;
+let VIEW=viewHeight();
+const camera = new THREE.OrthographicCamera(-VIEW*ASPECT/2, VIEW*ASPECT/2, VIEW/2, -VIEW/2, 0.1, 200);
+camera.position.set(30, 30, 30);
+camera.lookAt(0, 0, 0);
+
+scene.add(new THREE.AmbientLight(0x5a80b5, 2.2));
+const key = new THREE.DirectionalLight(0x8fd8ff, 1.4);
+key.position.set(20, 40, 10);
+scene.add(key);
+const magenta = new THREE.PointLight(0xff2d8f, 30, 60);
+magenta.position.set(-14, 10, -14);
+scene.add(magenta);
+
+// 等距街区地面：可平铺的暗色合金砖面，加入低对比缝线/反光作为 P1 临时材质。
+const GRID = 24, CELL = 2;
+const ground = new THREE.Group();
+scene.add(ground);
+const tileCanvas=document.createElement('canvas');tileCanvas.width=tileCanvas.height=192;
+const tx=tileCanvas.getContext('2d');
+tx.fillStyle='#101b2c';tx.fillRect(0,0,192,192);
+tx.fillStyle='rgba(60,87,118,.13)';tx.fillRect(10,10,172,172);
+tx.strokeStyle='rgba(119,164,192,.15)';tx.lineWidth=2;tx.strokeRect(3,3,186,186);
+tx.strokeStyle='rgba(59,105,142,.12)';tx.lineWidth=1;tx.strokeRect(13,13,166,166);
+tx.fillStyle='rgba(34,202,220,.22)';tx.fillRect(20,20,35,2);tx.fillRect(20,20,2,22);
+tx.fillStyle='rgba(244,67,166,.20)';tx.fillRect(137,170,34,2);tx.fillRect(169,148,2,24);
+tx.fillStyle='rgba(37,68,91,.22)';tx.beginPath();tx.ellipse(98,100,38,12,-.48,0,Math.PI*2);tx.fill();
+tx.strokeStyle='rgba(112,199,220,.12)';tx.lineWidth=2;tx.beginPath();tx.moveTo(78,93);tx.lineTo(114,106);tx.stroke();
+const tileTex=new THREE.CanvasTexture(tileCanvas);tileTex.colorSpace=THREE.SRGBColorSpace;tileTex.wrapS=tileTex.wrapT=THREE.RepeatWrapping;tileTex.repeat.set(GRID/2,GRID/2);tileTex.anisotropy=renderer.capabilities.getMaxAnisotropy();
+const roadMat = new THREE.MeshStandardMaterial({ map:tileTex, color:0x91a8bd, roughness:0.82, metalness:0.18 });
+const aiGroundTexture=new THREE.TextureLoader().load('./assets/ai-generated/tiles/iso-ground-base-1254.png',texture=>{
+  texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
+  texture.repeat.set(GRID/8,GRID/8);texture.anisotropy=renderer.capabilities.getMaxAnisotropy();
+  roadMat.map=texture;roadMat.color.set(0xffffff);roadMat.roughness=.88;roadMat.metalness=.12;roadMat.needsUpdate=true;
+});
+const blockMat = new THREE.MeshStandardMaterial({ color: 0x1b2942, roughness: 0.8 });
+const neonEdge = new THREE.LineBasicMaterial({ color: 0x2ad0ff, transparent: true, opacity: 0.5 });
+
+const isWall = (x, z) => {
+  if (Math.abs(x) > 9 && Math.abs(z) > 9) return (x + z) % 3 !== 0;
+  if (x === 3 && z > -6 && z < 6) return z % 2 === 0;
+  if (z === -3 && x > -7 && x < 2) return x % 3 === 0;
+  return false;
+};
+
+for (let gx = -GRID/2; gx < GRID/2; gx++) {
+  for (let gz = -GRID/2; gz < GRID/2; gz++) {
+    const wx = gx * CELL, wz = gz * CELL;
+    if (isWall(gx, gz)) {
+      const h = 2.4 + ((gx * 7 + gz * 13) % 5) * 0.5;
+      const b = new THREE.Mesh(new THREE.BoxGeometry(CELL * 0.9, h, CELL * 0.9), blockMat);
+      b.position.set(wx, h / 2, wz);
+      ground.add(b);
+      const edges = new THREE.LineSegments(new THREE.EdgesGeometry(b.geometry), neonEdge);
+      edges.position.copy(b.position);
+      ground.add(edges);
+    }
+  }
+}
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(GRID*CELL,GRID*CELL),roadMat);floor.rotation.x=-Math.PI/2;floor.position.y=-.12;ground.add(floor);
+
+// Street-light lane accents and shop-block roof plates give the repeated grid a readable route.
+for(const z of [-8,0,8]){
+  const lane=new THREE.Mesh(new THREE.BoxGeometry(0.035,.018,GRID*CELL),new THREE.MeshBasicMaterial({color:z===0?0x20bed1:0x9340b8,transparent:true,opacity:z===0?.34:.16}));
+  lane.position.set(0,.025,z);ground.add(lane);
+}
+
+// 撤离圈
+const ring = new THREE.Mesh(
+  new THREE.RingGeometry(2.6, 3.1, 48),
+  new THREE.MeshBasicMaterial({ color: 0x2ad0ff, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+);
+ring.rotation.x = -Math.PI / 2;
+ring.position.set(14, 0.06, 14);
+scene.add(ring);
+
+// 立绘 sprite：十名英雄复用 AI 大厅立绘，先验证 D3 方向；保留轮廓尺寸差异与左右朝向。
+const loader = new THREE.TextureLoader();
+const shadowCanvas=document.createElement('canvas');shadowCanvas.width=shadowCanvas.height=128;
+const sh=shadowCanvas.getContext('2d'),shadowGradient=sh.createRadialGradient(64,64,4,64,64,62);
+shadowGradient.addColorStop(0,'rgba(0,0,0,.50)');shadowGradient.addColorStop(.42,'rgba(0,0,0,.25)');shadowGradient.addColorStop(1,'rgba(0,0,0,0)');
+sh.fillStyle=shadowGradient;sh.fillRect(0,0,128,128);
+const shadowTex=new THREE.CanvasTexture(shadowCanvas);shadowTex.colorSpace=THREE.SRGBColorSpace;
+const HEROES=[
+  {id:'ezreal',name:'伊泽瑞尔',role:'秘术射手',scale:5.1,color:0x54d6ff},
+  {id:'teemo',name:'提莫',role:'约德尔斥候',scale:3.55,color:0x9bdf68},
+  {id:'lux',name:'拉克丝',role:'光耀法师',scale:5,color:0xffdf78},
+  {id:'garen',name:'盖伦',role:'重装战士',scale:5.65,color:0x81bfff},
+  {id:'ashe',name:'艾希',role:'寒冰射手',scale:5.15,color:0x9cecff},
+  {id:'jinx',name:'金克丝',role:'火力专家',scale:5.15,color:0xff77cf},
+  {id:'ahri',name:'阿狸',role:'灵魄法师',scale:5.15,color:0xff93c8},
+  {id:'annie',name:'安妮',role:'火焰法师',scale:4.2,color:0xff8752},
+  {id:'leona',name:'蕾欧娜',role:'日耀守卫',scale:5.55,color:0xffd35d},
+  {id:'pyke',name:'派克',role:'深渊刺客',scale:5.25,color:0x43d8c6},
+];
+const textureCache=new Map();
+function heroTexture(id){if(!textureCache.has(id)){const tex=loader.load(`./assets/hero-lobby/${id}.png`);tex.colorSpace=THREE.SRGBColorSpace;textureCache.set(id,tex);}return textureCache.get(id);}
+function makeHeroSprite(id, x, z, scale = 5.2, ringColor=0x2ad0ff) {
+  const tex = heroTexture(id);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false });
+  const s = new THREE.Sprite(mat);
+  s.scale.set(scale * 0.67, scale, 1);
+  s.position.set(x, scale / 2, z);
+  s.renderOrder=2;
+  scene.add(s);
+  const shadow=new THREE.Mesh(new THREE.PlaneGeometry(1.7,.9),new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false,toneMapped:false}));
+  shadow.rotation.x=-Math.PI/2;shadow.position.set(x,.018,z);shadow.renderOrder=1;scene.add(shadow);
+  s.userData={heroId:id,baseScale:scale,face:1,shadow};
+  return s;
+}
+let selectedHero=0;
+const player = makeHeroSprite('ezreal', 0, 2,HEROES[0].scale,HEROES[0].color);
+const ally = makeHeroSprite('lux', -6, 4, 4.6,0x24c9dc);
+const enemy = makeHeroSprite('garen', 9, -8, 4.6,0xff577e);
+function addFactionRing(sprite,color){const marker=new THREE.Mesh(new THREE.RingGeometry(.84,1.08,32),new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide,transparent:true,opacity:.9,depthWrite:false}));marker.rotation.x=-Math.PI/2;marker.position.set(sprite.position.x,.065,sprite.position.z);marker.renderOrder=2;scene.add(marker);sprite.userData.factionRing=marker;}
+addFactionRing(ally,0x42d9f1);addFactionRing(enemy,0xff4d70);
+
+// AI concept minion preview: reuse the original generated cyber-minion art in the
+// isolated 2D scene. Color tint and faction base rings keep both lanes readable.
+const minionTexture=loader.load('./assets/ai-generated/concepts/red-cyber-minion-concept-v2.png');
+minionTexture.colorSpace=THREE.SRGBColorSpace;
+const laneMinions=[];
+function makeLaneMinion(x,z,faction){
+  const color=faction==='blue'?0x80dfff:0xff657f;
+  const bodyMaterial=new THREE.SpriteMaterial({map:minionTexture,transparent:true,depthWrite:false});
+  if(faction==='blue'){
+    bodyMaterial.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+      float redArmor=smoothstep(0.025,0.18,diffuseColor.r-max(diffuseColor.g,diffuseColor.b)*0.72);
+      float armorLight=max(0.52,dot(diffuseColor.rgb,vec3(0.299,0.587,0.114))*1.3);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.045,0.40,0.92)*armorLight,redArmor);`);};
+    bodyMaterial.customProgramCacheKey=()=> 'blue-faction-minion-v1';
+  }
+  const body=new THREE.Sprite(bodyMaterial);
+  body.scale.set(2.25,3.65,1);body.position.set(x,1.82,z);body.renderOrder=3;scene.add(body);
+  const ring=new THREE.Mesh(new THREE.RingGeometry(.64,.82,28),new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide,transparent:true,opacity:.9}));
+  ring.rotation.x=-Math.PI/2;ring.position.set(x,.055,z);ring.renderOrder=2;scene.add(ring);
+  const barBack=new THREE.Sprite(new THREE.SpriteMaterial({color:0x121a27,transparent:true,opacity:.94,depthWrite:false}));
+  barBack.scale.set(1.25,.12,1);barBack.position.set(x,3.82,z);barBack.renderOrder=4;scene.add(barBack);
+  const barFill=new THREE.Sprite(new THREE.SpriteMaterial({color,transparent:true,depthWrite:false}));
+  barFill.scale.set(1.08,.07,1);barFill.position.set(x,3.83,z-.012);barFill.renderOrder=5;scene.add(barFill);
+  laneMinions.push({body,ring,barBack,barFill,baseY:1.82,phase:Math.random()*Math.PI*2});
+}
+makeLaneMinion(-5,0,'blue');makeLaneMinion(8,0,'red');
+
+// AI concept chest visual preview. Interaction/loot rules remain outside this art-only scene.
+const chestTexture=loader.load('./assets/ai-generated/concepts/cyber-loot-chest-concept-v1.png');
+chestTexture.colorSpace=THREE.SRGBColorSpace;
+const chest=new THREE.Sprite(new THREE.SpriteMaterial({map:chestTexture,transparent:true,depthWrite:false}));
+chest.scale.set(4.6,3.07,1);chest.position.set(-8,1.58,8);chest.renderOrder=3;scene.add(chest);
+const chestMarker=new THREE.Mesh(new THREE.RingGeometry(1.25,1.48,40),new THREE.MeshBasicMaterial({color:0xffc55a,side:THREE.DoubleSide,transparent:true,opacity:.75}));
+chestMarker.rotation.x=-Math.PI/2;chestMarker.position.set(-8,.05,8);chestMarker.renderOrder=2;scene.add(chestMarker);
+
+// AI-generated neutral cyber-hound run cycle, kept as a visual-only species pilot.
+const shadowhoundTexture=loader.load('./assets/ai-generated/wildlife/shadowhound-run-4x2-1792-v1.png');
+shadowhoundTexture.colorSpace=THREE.SRGBColorSpace;shadowhoundTexture.repeat.set(.25,.5);shadowhoundTexture.offset.set(0,.5);
+const shadowhound=new THREE.Sprite(new THREE.SpriteMaterial({map:shadowhoundTexture,transparent:true,alphaTest:.1,depthWrite:false}));
+shadowhound.scale.set(4.75,3.35,1);shadowhound.position.set(-2,.055,-9);shadowhound.center.set(.5,.20);shadowhound.renderOrder=3;scene.add(shadowhound);
+const shadowhoundMarker=new THREE.Mesh(new THREE.RingGeometry(1.18,1.43,40),new THREE.MeshBasicMaterial({color:0xa879ff,side:THREE.DoubleSide,transparent:true,opacity:.82,depthWrite:false}));
+shadowhoundMarker.rotation.x=-Math.PI/2;shadowhoundMarker.position.set(-2,.055,-9);shadowhoundMarker.renderOrder=2;scene.add(shadowhoundMarker);
+const shadowhoundGroundShadow=new THREE.Mesh(new THREE.PlaneGeometry(3.8,1.55),new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false,toneMapped:false}));
+shadowhoundGroundShadow.rotation.x=-Math.PI/2;shadowhoundGroundShadow.position.set(-2,.02,-9);shadowhoundGroundShadow.renderOrder=1;scene.add(shadowhoundGroundShadow);
+window.__shadowhound={sprite:shadowhound,texture:shadowhoundTexture,position:shadowhound.position,frameCount:8};
+
+// Isolated P2 art review: replay the existing AI Jinx R impact atlas without changing combat rules.
+const jinxImpactTexture=loader.load('./assets/ai-generated/vfx/jinx-r-rocket-impact-4x4.png');
+jinxImpactTexture.colorSpace=THREE.SRGBColorSpace;
+const jinxImpactMap=jinxImpactTexture;jinxImpactMap.repeat.set(.25,.25);
+const jinxImpactMaterial=new THREE.MeshBasicMaterial({map:jinxImpactMap,transparent:true,opacity:0,alphaTest:.16,depthWrite:false,side:THREE.DoubleSide,toneMapped:false,blending:THREE.AdditiveBlending});
+const jinxImpact=new THREE.Mesh(new THREE.PlaneGeometry(4.16,4.16),jinxImpactMaterial);
+jinxImpact.rotation.x=-Math.PI/2;jinxImpact.position.set(enemy.position.x,.17,enemy.position.z);jinxImpact.renderOrder=4;scene.add(jinxImpact);
+let jinxImpactStart=-1;
+document.getElementById('fx-preview').addEventListener('click',()=>{jinxImpactStart=clock.elapsedTime;});
+
+// 玩家脚下的选中环
+const selRing = new THREE.Mesh(
+  new THREE.RingGeometry(0.9, 1.1, 32),
+  new THREE.MeshBasicMaterial({ color: HEROES[0].color, side: THREE.DoubleSide, transparent: true, opacity: 0.9 })
+);
+selRing.rotation.x = -Math.PI / 2;
+selRing.position.set(player.position.x, 0.08, player.position.z);
+scene.add(selRing);
+
+const picker=document.getElementById('hero-picker');
+const chips=[];
+function chooseHero(index){
+  selectedHero=(index+HEROES.length)%HEROES.length;
+  const hero=HEROES[selectedHero];
+  player.material.map=heroTexture(hero.id);player.material.needsUpdate=true;
+  player.userData.heroId=hero.id;player.userData.baseScale=hero.scale;
+  player.scale.set(player.userData.face*hero.scale*.67,hero.scale,1);player.position.y=hero.scale/2;
+  player.userData.shadow.scale.set(hero.scale/5,hero.scale/5,1);
+  selRing.material.color.setHex(hero.color);
+  document.getElementById('heroName').textContent=hero.name;
+  document.getElementById('heroRole').textContent=hero.role;
+  chips.forEach((chip,i)=>chip.classList.toggle('on',i===selectedHero));
+}
+HEROES.forEach((hero,index)=>{
+  const chip=document.createElement('button');chip.type='button';chip.className='hero-chip'+(index===0?' on':'');chip.title=`${index===9?0:index+1} · ${hero.name} · ${hero.role}`;
+  chip.innerHTML=`<img src="./assets/hero-lobby/${hero.id}.png" alt=""><span>${hero.name}</span>`;
+  chip.addEventListener('click',()=>chooseHero(index));picker.appendChild(chip);chips.push(chip);
+});
+
+const keys = new Set();
+addEventListener('keydown', e => {
+  const key=e.key.toLowerCase();
+  if(/^[0-9]$/.test(key)){const n=key==='0'?9:Number(key)-1;chooseHero(Math.max(0,n));return;}
+  keys.add(key);
+});
+addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
+
+let withdrawn = false;
+const hud = document.getElementById('controls');
+function move(dt) {
+  const sp = 8;
+  let dx = 0, dz = 0;
+  if (keys.has('w')) dz -= 1;
+  if (keys.has('s')) dz += 1;
+  if (keys.has('a')) dx -= 1;
+  if (keys.has('d')) dx += 1;
+  if (dx || dz) {
+    const len = Math.hypot(dx, dz);
+    dx /= len; dz /= len;
+    const nx = player.position.x + dx * sp * dt;
+    const nz = player.position.z + dz * sp * dt;
+    const gx = Math.round(nx / CELL), gz = Math.round(nz / CELL);
+    if (!isWall(gx, gz) && Math.abs(nx) < 22 && Math.abs(nz) < 22) {
+      player.position.x = nx;
+      player.position.z = nz;
+      const screenDx=-dx+dz;
+      if(Math.abs(screenDx)>.04){player.userData.face=screenDx<0?-1:1;player.scale.x=player.userData.face*player.userData.baseScale*.67;}
+    }
+  }
+  selRing.position.set(player.position.x, 0.08, player.position.z);
+  player.userData.shadow.position.x=player.position.x;player.userData.shadow.position.z=player.position.z;
+  if (!withdrawn && Math.hypot(player.position.x - 14, player.position.z - 14) < 3.1) {
+    withdrawn = true;
+    hud.innerHTML = '<div style="color:#2ad0ff;font-size:15px">撤离成功</div><div>等距 + 立绘 sprite 组合可用</div>';
+  }
+}
+
+const clock = new THREE.Clock();
+function loop() {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  move(dt);
+  const t = clock.elapsedTime;
+  const wolfFrame=Math.floor(t*9)%8;shadowhoundTexture.offset.set((wolfFrame%4)/4,wolfFrame<4?.5:0);shadowhoundMarker.material.opacity=.7+Math.sin(t*2.4)*.12;
+  ring.material.opacity = 0.6 + Math.sin(t * 3) * 0.25;
+  for(const minion of laneMinions){minion.body.position.y=minion.baseY+Math.sin(t*2.8+minion.phase)*.045;minion.ring.material.opacity=.72+Math.sin(t*3.2+minion.phase)*.14;}
+  chestMarker.material.opacity=.58+Math.sin(t*2.2)*.18;
+  if(jinxImpactStart>=0){const progress=(t-jinxImpactStart)/.96;if(progress>=1){jinxImpactStart=-1;jinxImpactMaterial.opacity=0;}else{const frame=Math.min(15,Math.floor(progress*16));jinxImpactMap.offset.set((frame%4)/4,1-(Math.floor(frame/4)+1)/4);jinxImpactMaterial.opacity=.82*Math.min(1,progress/.06)*(progress>.9?(1-progress)/.1:1);}}
+  // 相机跟随玩家（等距偏移固定）
+  camera.position.set(player.position.x + 30, 30, player.position.z + 30);
+  camera.lookAt(player.position.x, 0, player.position.z);
+  renderer.render(scene, camera);
+  requestAnimationFrame(loop);
+}
+chooseHero(0);
+loop();
+
+addEventListener('resize', () => {
+  const a = innerWidth / innerHeight;
+  VIEW=viewHeight();
+  camera.left = -VIEW * a / 2; camera.right = VIEW * a / 2;
+  camera.top = VIEW / 2; camera.bottom = -VIEW / 2;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>
